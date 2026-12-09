@@ -1,0 +1,31 @@
+name: Missing or Incorrect Translation / 缺失或误翻词条
+description: Report untranslated UI text or mistranslated content / 反馈未翻译的界面文本或误翻内容
+labels: ["translation"]
+body:
+  - type: input
+    id: locale
+    attributes:
+      label: Locale / 语言代码
+      placeholder: "e.g., zh-CN / zh-TW"
+    validations:
+      required: true
+  - type: textarea
+    id: original
+    attributes:
+      label: Original English Text / 英文原文
+      placeholder: "Exact English text shown in the UI"
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested Translation / 建议译文（可选）
+    validations:
+      required: false
+  - type: input
+    id: location
+    attributes:
+      label: UI Location / 所在界面位置
+      placeholder: "e.g., Settings -> Global Settings / Left Sidebar"
+    validations:
+      required: false

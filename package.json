@@ -1,9 +1,22 @@
 {
   "name": "antigravity-app-i18n",
   "version": "0.1.0",
-  "description": "面向 Antigravity 2.0 桌面端的社区开源非侵入式语言包与运行时本地化工具",
+  "description": "Non-invasive, upgrade-safe community localization & language pack for Antigravity 2.0 Desktop",
   "type": "module",
   "private": false,
+  "bin": {
+    "antigravity-i18n": "./launcher/index.mjs"
+  },
+  "files": [
+    "launcher/",
+    "locales/",
+    "runtime/",
+    "scripts/",
+    "README.md",
+    "README.zh-CN.md",
+    "README.zh-TW.md",
+    "LICENSE"
+  ],
   "engines": {
     "node": ">=18.0.0"
   },
@@ -12,18 +25,25 @@
     "dev:collect": "node launcher/index.mjs --dev-collect",
     "poc": "node launcher/index.mjs --poc",
     "validate": "node scripts/validate-locales.mjs",
+    "lint": "node scripts/lint.mjs",
+    "test": "node --test test",
     "merge-missing": "node scripts/merge-missing.mjs"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/lilinling12/antigravity-app-i18n.git"
   },
+  "bugs": {
+    "url": "https://github.com/lilinling12/antigravity-app-i18n/issues"
+  },
+  "homepage": "https://github.com/lilinling12/antigravity-app-i18n#readme",
   "keywords": [
     "antigravity",
     "i18n",
     "localization",
     "language-pack",
     "zh-cn",
+    "zh-tw",
     "electron"
   ],
   "license": "MIT"

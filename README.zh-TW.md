@@ -1,0 +1,58 @@
+<div align="center">
+
+# Antigravity App i18n
+
+**面向 Antigravity 2.0 桌面端的社群開源非侵入式語言包與執行期在地化工具**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org/)
+[![CI](https://github.com/lilinling12/antigravity-app-i18n/actions/workflows/ci.yml/badge.svg)](https://github.com/lilinling12/antigravity-app-i18n/actions/workflows/ci.yml)
+
+[English](./README.md) | [简体中文](./README.zh-CN.md) | **繁體中文**
+
+</div>
+
+---
+
+> [!NOTE]
+> 本專案為社群獨立維護的體驗最佳化工具，與 Google 官方無任何隸屬或背書關係。
+
+## 核心特色
+
+- **升級不失效、零檔案修改**：不修改安裝目錄與 `app.asar`，不破壞數位簽章，應用程式自動更新後依然有效。
+- **零第三方依賴**：基於原生 Node.js（`>= 18`），無需 `npm install` 即可直接執行。
+- **嚴格防誤翻**：自動跳過 `<pre>`、`<code>`、`<textarea>`、`[contenteditable]`、終端機（`.xterm`）、程式碼編輯器、URL 與長段落，避免影響程式碼與 AI 對話內容。
+- **一鍵切換原文**：執行期間隨時按 `Alt + Shift + L` 在「譯文 / 英文原文」之間即時切換。
+- **詞典熱重載**：修改 `locales/` 下的 JSON 檔案，無需重新啟動應用程式即可即時更新介面。
+
+## 快速開始
+
+### 1. 連通性測試（PoC）
+
+請先完整結束執行中的 Antigravity 2.0，然後執行：
+
+```bash
+npm run poc
+```
+
+### 2. 啟動並套用繁體中文介面
+
+```bash
+node launcher/index.mjs --locale zh-TW
+```
+
+若需手動指定 Antigravity 2.0 執行檔路徑，請加上 `--app "<路徑>"` 或設定環境變數 `ANTIGRAVITY_APP_PATH`。
+
+## 安全與隱私
+
+- **僅限本機迴路**：CDP 除錯連接埠僅繫結於 `127.0.0.1`，不對外部網路開放。
+- **純離線詞典**：所有翻譯皆來自本機 `locales/` JSON 檔案，不會上傳任何介面或對話資料。
+- **隨時可還原**：以原本方式啟動 Antigravity 2.0 即可完全恢復原始英文介面。
+
+## 參與貢獻
+
+歡迎透過 Issue 或 Pull Request 補充詞條或新增語言包，詳情請參閱 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+
+## 授權條款
+
+本專案採用 [MIT License](./LICENSE) 授權。

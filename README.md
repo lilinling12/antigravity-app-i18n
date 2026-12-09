@@ -1,100 +1,143 @@
+<div align="center">
+
 # Antigravity App i18n
 
-面向 **Antigravity 2.0 桌面端** 的社区开源语言包与运行时本地化工具（零依赖、非侵入、升级不掉）。
+**Non-invasive, upgrade-safe community localization & language pack for Antigravity 2.0 Desktop**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org/)
+[![CI](https://github.com/lilinling12/antigravity-app-i18n/actions/workflows/ci.yml/badge.svg)](https://github.com/lilinling12/antigravity-app-i18n/actions/workflows/ci.yml)
+
+**English** | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md)
+
+</div>
+
+---
 
 > [!NOTE]
-> 本项目为社区维护的体验优化工具，非 Google 官方产品。
+> This is an independent community-maintained project and is not affiliated with or endorsed by Google.
 
-## 核心特点
+## Why This Project?
 
-- **升级不会掉**：不修改 Antigravity 安装目录与 `app.asar`，不破坏文件数字签名；所有词典与脚本独立存放，应用自动更新后依然生效。
-- **零第三方依赖**：基于原生 Node.js（`>= 18`）实现，无需 `npm install` 即可直接运行。
-- **严防误翻**：内置区域黑名单，自动跳过代码块（`pre` / `code`）、输入框、终端与聊天消息正文，仅翻译 UI 壳层。
-- **一键切换原文**：运行期间可按 `Alt + Shift + L` 在“译文 / 英文原文”之间实时切换。
-- **易于社区协作**：词典按模块拆分在 `locales/` 目录，并配有自动化校验与未命中词条采集工具。
+Antigravity 2.0 Desktop is an Electron application whose auto-updater replaces the installation directory (`resources/app.asar`) on every release. Directly patching installed files breaks on updates and invalidates code signatures.
 
-## 目录结构
+**Antigravity App i18n** solves this by keeping all locale dictionaries and translation logic completely outside the installation directory, injecting a lightweight runtime translator over the local Chrome DevTools Protocol (`127.0.0.1`).
 
-```text
-antigravity-app-i18n/
-├── locales/                      # 语言包词典（欢迎提 PR 补充）
-│   └── zh-CN/
-│       ├── common.json           # 通用按钮与状态
-│       ├── sidebar.json          # 左侧边栏与导航
-│       ├── settings.json         # 设置与权限项
-│       ├── chat.json             # 对话区壳层与弹窗
-│       └── regex.json            # 带变量的动态模板词典
-├── runtime/
-│   └── i18n-runtime.js           # 注入渲染进程的轻量 DOM 翻译引擎
-├── launcher/
-│   └── index.mjs                 # 跨平台启动器与本地 CDP 注入器
-├── scripts/
-│   ├── validate-locales.mjs      # 词典格式、重复 key 与占位符校验
-│   └── merge-missing.mjs         # 将采集到的未翻译新词条合并进词典
-└── .github/workflows/
-    └── validate-locales.yml      # PR 自动校验工作流
-```
+## Features
 
-## 快速开始
+- **Upgrade-Safe & Zero File Modification**: Never touches `app.asar` or signed binaries. Survives every Antigravity update.
+- **Zero External Dependencies**: Pure Node.js (`>= 18`), runs immediately without `npm install`.
+- **Safe Content Isolation**: Automatically skips `<pre>`, `<code>`, `<textarea>`, `[contenteditable]`, terminals (`.xterm`), editors, URLs, and long paragraphs to avoid corrupting code or AI responses.
+- **Instant Toggle**: Press `Alt + Shift + L` anytime to switch between translated UI and original English.
+- **Hot Reload**: Edit files under `locales/` and see updates reflected live without restarting the app.
+- **Contributor-Friendly**: Modular JSON dictionaries, automated validation, missing-key collector, and CI checks.
 
-### 1. 先做 1 分钟连通性测试（PoC）
+## Supported Locales
 
-先完全退出正在运行的 Antigravity 2.0，然后运行：
+| Locale | Language | Status |
+| :--- | :--- | :--- |
+| `zh-CN` | 简体中文 (Simplified Chinese) | Active |
+| `zh-TW` | 繁體中文 (Traditional Chinese) | Active |
+
+Want to add another language (e.g., `ja-JP`, `ko-KR`, `de-DE`)? See [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+## Quick Start
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) `>= 18.0.0`
+- Antigravity 2.0 Desktop installed
+
+### 1. Run the Connectivity Check (PoC)
+
+Fully quit any running Antigravity 2.0 instance first, then run:
 
 ```bash
 npm run poc
 ```
 
-如果程序自动定位失败，可通过环境变量或参数指定 Antigravity 可执行文件路径：
+If the executable cannot be auto-detected, pass its path explicitly:
 
 ```bash
 node launcher/index.mjs --poc --app "C:\Path\To\Antigravity.exe"
 ```
 
-### 2. 正常启动并启用中文界面
+### 2. Launch with Localization Enabled
 
 ```bash
+# Default locale: zh-CN
 npm start
+
+# Or specify another locale
+node launcher/index.mjs --locale zh-TW
 ```
 
-支持的参数：
-- `--app <path>`：手动指定 Antigravity 2.0 可执行文件路径（也可设置环境变量 `ANTIGRAVITY_APP_PATH`）
-- `--locale <code >`：指定语言代码，默认 `zh-CN`
-- `--port <number>`：指定本地 CDP 端口，默认自动分配空闲端口（仅绑定 `127.0.0.1`）
-- `--dev-collect`：开启开发者采集模式，自动记录界面中尚未翻译的短英文文本
+### CLI Options
 
-### 3. 版本升级后采集新词条
+| Flag | Environment / Default | Description |
+| :--- | :--- | :--- |
+| `--app <path>` | `ANTIGRAVITY_APP_PATH` | Path to the Antigravity 2.0 executable (auto-detected by default) |
+| `--locale <code>` | `zh-CN` | Target locale directory under `locales/` |
+| `--port <number>` | Random free port | Local `127.0.0.1` CDP port |
+| `--poc` | `false` | Verify CDP connectivity without injecting translations |
+| `--dev-collect` | `false` | Record untranslated UI strings into `missing-keys.json` |
 
-当 Antigravity 2.0 发布新版本并新增界面文案时：
+You can also store a persistent custom app path in `config.local.json` (git-ignored):
 
-1. 使用采集模式启动：`npm run dev:collect`
-2. 在界面中浏览侧边栏、设置页、弹窗等区域，未命中的 UI 词条会自动写入 `missing-keys.json`
-3. 运行合并脚本查看并整理待翻译项：
-
-```bash
-npm run merge-missing
+```json
+{
+  "appPath": "C:\\Path\\To\\Antigravity.exe"
+}
 ```
 
-4. 翻译完成后校验词典：
+## Updating Dictionaries After App Upgrades
 
-```bash
-npm run validate
+1. Launch in collector mode:
+   ```bash
+   npm run dev:collect
+   ```
+2. Navigate through menus, sidebars, settings, and dialogs. Untranslated UI labels are saved to `missing-keys.json`.
+3. Extract untranslated keys for a locale:
+   ```bash
+   npm run merge-missing -- zh-CN
+   ```
+4. Move translated entries into the appropriate `locales/<locale>/*.json` file and validate:
+   ```bash
+   npm run validate
+   npm test
+   ```
+
+## Project Structure
+
+```text
+antigravity-app-i18n/
+├── locales/                      # Modular translation dictionaries
+│   ├── zh-CN/
+│   └── zh-TW/
+├── runtime/
+│   ├── core.mjs                  # Pure translation & filtering engine (unit-tested)
+│   └── i18n-runtime.js           # Browser/Electron DOM observer & hotkey runtime
+├── launcher/
+│   └── index.mjs                 # Cross-platform launcher & local CDP injector
+├── scripts/
+│   ├── validate-locales.mjs      # Schema, duplicate key, regex & placeholder validator
+│   └── merge-missing.mjs         # Helper to extract new untranslated keys
+├── test/                         # Zero-dependency Node.js test suite (node:test)
+└── .github/                      # CI workflows, Issue & PR templates
 ```
 
-## 安全与隐私说明
+## Security & Privacy
 
-- **仅限本地回环**：CDP 调试端口严格绑定在 `127.0.0.1`，不对外网或局域网开放。
-- **纯离线词典**：所有翻译均来自本地 `locales/` JSON 文件，不会向任何外部 API 发送界面或聊天内容。
-- **随时可还原**：直接按原方式启动 Antigravity 2.0 即可完全恢复原始英文界面，不残留任何安装包修改。
+- **Loopback Only**: The CDP port is strictly bound to `127.0.0.1` and never exposed to external interfaces.
+- **100% Offline**: Translations come solely from local JSON files under `locales/`. No UI text, code, or chat data is ever sent over the network.
+- **Fully Reversible**: Launch Antigravity normally at any time to restore the stock English UI with zero residue.
 
-## 参与贡献
+See [SECURITY.md](./SECURITY.md) for details.
 
-欢迎提交 PR 完善中文翻译或新增其他语言包（如 `zh-TW`、`ja-JP`）：
+## Contributing
 
-1. Fork 本仓库并修改或新增 `locales/<语言代码>/*.json`
-2. 本地执行 `npm run validate` 确保无格式错误、重复 key 或占位符不匹配
-3. 提交 Pull Request
+Contributions are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) and our [Code of Conduct](./CODE_OF_CONDUCT.md) before submitting a Pull Request.
 
 ## License
 
-[MIT](./LICENSE)
+Licensed under the [MIT License](./LICENSE).

@@ -1,0 +1,32 @@
+name: Bug Report / 问题反馈
+description: Report a launcher, runtime isolation, or compatibility issue / 反馈启动器、防误翻或兼容性问题
+labels: ["bug"]
+body:
+  - type: input
+    id: os
+    attributes:
+      label: OS & Node.js Version / 操作系统与 Node.js 版本
+      placeholder: "e.g., Windows 11 24H2 / Node.js v20.18.0"
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: Antigravity 2.0 Version / Antigravity 版本号
+      placeholder: "e.g., 2.x.x"
+    validations:
+      required: false
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened? / 问题描述
+      description: Describe the issue and steps to reproduce / 请描述遇到的问题及复现步骤
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Terminal Output / 终端日志（可选）
+      render: shell
+    validations:
+      required: false

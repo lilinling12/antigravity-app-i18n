@@ -1,0 +1,21 @@
+{
+  "Global Settings": "全域設定",
+  "Project-Level Settings": "專案層級設定",
+  "Model Selection": "模型選擇",
+  "Tool Execution Policy": "工具執行原則",
+  "Terminal Sandbox": "終端機沙盒",
+  "Non-Workspace File Access": "工作區外檔案存取",
+  "Internet Access Policy": "網路存取原則",
+  "Permission Grants": "權限授權",
+  "Command Allowlist / Denylist": "指令允許 / 封鎖清單",
+  "Browser Allowlist": "瀏覽器允許清單",
+  "Notifications": "通知",
+  "Appearance": "外觀",
+  "App Settings": "應用程式設定",
+  "Keep computer awake": "保持電腦喚醒",
+  "Run in background": "在背景執行",
+  "Auto-check for updates": "自動檢查更新",
+  "File Access Policy": "檔案存取原則",
+  "Sandbox Mode": "沙盒模式",
+  "Auto-Execution Policy": "自動執行原則"
+}
