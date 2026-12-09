@@ -1,0 +1,19 @@
+{
+  "Ask anything...": "输入任何问题...",
+  "Send": "发送",
+  "Stop": "停止",
+  "Thinking": "思考中",
+  "Planning Mode": "规划模式",
+  "Agent Mode": "智能体模式",
+  "Approve": "批准",
+  "Reject": "拒绝",
+  "Proceed": "继续",
+  "Fork conversation": "分支对话",
+  "Rename": "重命名",
+  "Archive": "归档",
+  "Unarchive": "取消归档",
+  "Pin": "置顶",
+  "Unpin": "取消置顶",
+  "Upload file": "上传文件",
+  "Attach context": "附加上下文"
+}

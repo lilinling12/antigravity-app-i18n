@@ -1,0 +1,22 @@
+[
+  {
+    "pattern": "^(\\d+) files? changed$",
+    "replace": "已变更 $1 个文件"
+  },
+  {
+    "pattern": "^(\\d+) background tasks? running$",
+    "replace": "$1 个后台任务运行中"
+  },
+  {
+    "pattern": "^(\\d+) subagents? active$",
+    "replace": "$1 个子代理运行中"
+  },
+  {
+    "pattern": "^Updated (\\d+) minutes? ago$",
+    "replace": "$1 分钟前更新"
+  },
+  {
+    "pattern": "^Updated (\\d+) hours? ago$",
+    "replace": "$1 小时前更新"
+  }
+]

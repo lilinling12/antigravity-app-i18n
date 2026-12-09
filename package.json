@@ -1,0 +1,30 @@
+{
+  "name": "antigravity-app-i18n",
+  "version": "0.1.0",
+  "description": "面向 Antigravity 2.0 桌面端的社区开源非侵入式语言包与运行时本地化工具",
+  "type": "module",
+  "private": false,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node launcher/index.mjs",
+    "dev:collect": "node launcher/index.mjs --dev-collect",
+    "poc": "node launcher/index.mjs --poc",
+    "validate": "node scripts/validate-locales.mjs",
+    "merge-missing": "node scripts/merge-missing.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lilinling12/antigravity-app-i18n.git"
+  },
+  "keywords": [
+    "antigravity",
+    "i18n",
+    "localization",
+    "language-pack",
+    "zh-cn",
+    "electron"
+  ],
+  "license": "MIT"
+}
