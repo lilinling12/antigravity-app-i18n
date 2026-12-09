@@ -28,7 +28,7 @@ Antigravity 2.0 Desktop is an Electron application whose auto-updater replaces t
 - **Upgrade-Safe & Zero File Modification**: Never touches `app.asar` or signed binaries. Survives every Antigravity update.
 - **Zero External Dependencies**: Pure Node.js (`>= 18`), runs immediately without `npm install`.
 - **Safe Content Isolation**: Automatically skips `<pre>`, `<code>`, `<textarea>`, `[contenteditable]`, terminals (`.xterm`), editors, URLs, and long paragraphs to avoid corrupting code or AI responses.
-- **Instant Toggle**: Press `Alt + Shift + L` anytime to switch between translated UI and original English.
+- **Instant Toggle**: Press `Alt + Shift + L` (Windows/Linux) or `Option + Shift + L` (macOS) anytime to switch between translated UI and original English.
 - **Hot Reload**: Edit files under `locales/` and see updates reflected live without restarting the app.
 - **Contributor-Friendly**: Modular JSON dictionaries, automated validation, missing-key collector, and CI checks.
 
@@ -56,10 +56,17 @@ Fully quit any running Antigravity 2.0 instance first, then run:
 npm run poc
 ```
 
-If the executable cannot be auto-detected, pass its path explicitly:
+If the executable cannot be auto-detected, pass its path explicitly (macOS accepts `.app` bundles directly):
 
 ```bash
+# Windows
 node launcher/index.mjs --poc --app "C:\Path\To\Antigravity.exe"
+
+# macOS (.app bundle is automatically resolved)
+node launcher/index.mjs --poc --app "/Applications/Antigravity.app"
+
+# Linux
+node launcher/index.mjs --poc --app "/usr/bin/antigravity"
 ```
 
 ### 2. Launch with Localization Enabled

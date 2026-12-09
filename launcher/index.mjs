@@ -3,10 +3,10 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import net from 'node:net';
-import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { findAntigravityExecutable } from './resolve-app.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -36,51 +36,6 @@ function parseArgs(argv) {
     }
   }
   return options;
-}
-
-function findAntigravityExecutable(explicitPath) {
-  if (explicitPath) {
-    if (fs.existsSync(explicitPath)) return explicitPath;
-    throw new Error(`指定的 Antigravity 路径不存在: ${explicitPath}`);
-  }
-
-  const localConfigPath = path.join(ROOT_DIR, 'config.local.json');
-  if (fs.existsSync(localConfigPath)) {
-    try {
-      const cfg = JSON.parse(fs.readFileSync(localConfigPath, 'utf8'));
-      if (cfg.appPath && fs.existsSync(cfg.appPath)) return cfg.appPath;
-    } catch {
-      // 忽略无效的本地配置
-    }
-  }
-
-  const candidates = [];
-  if (process.platform === 'win32') {
-    const localAppData = process.env.LOCALAPPDATA || '';
-    const programFiles = process.env.ProgramFiles || 'C:\\Program Files';
-    candidates.push(
-      path.join(localAppData, 'Programs', 'Antigravity', 'Antigravity.exe'),
-      path.join(localAppData, 'Antigravity', 'Antigravity.exe'),
-      path.join(programFiles, 'Antigravity', 'Antigravity.exe')
-    );
-  } else if (process.platform === 'darwin') {
-    candidates.push(
-      '/Applications/Antigravity.app/Contents/MacOS/Antigravity',
-      path.join(os.homedir(), 'Applications/Antigravity.app/Contents/MacOS/Antigravity')
-    );
-  } else {
-    candidates.push('/usr/bin/antigravity', '/usr/local/bin/antigravity');
-  }
-
-  for (const candidate of candidates) {
-    if (candidate && fs.existsSync(candidate)) return candidate;
-  }
-
-  throw new Error(
-    '未能自动定位 Antigravity 2.0 可执行文件。\n' +
-      '请通过 --app "<路径>" 参数或环境变量 ANTIGRAVITY_APP_PATH 指定路径，' +
-      '或在项目根目录创建 config.local.json 写入 {"appPath": "..."}。'
-  );
 }
 
 function getFreeLocalPort() {
@@ -338,7 +293,7 @@ async function injectToTarget(target, runtimeSource, bundle, devCollect) {
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
-  const appPath = findAntigravityExecutable(options.appPath);
+  const appPath = findAntigravityExecutable(options.appPath, ROOT_DIR);
   const port = options.port || (await getFreeLocalPort());
   const runtimeSource = fs.readFileSync(
     path.join(ROOT_DIR, 'runtime', 'i18n-runtime.js'),

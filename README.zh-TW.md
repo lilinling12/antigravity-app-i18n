@@ -22,7 +22,7 @@
 - **升級不失效、零檔案修改**：不修改安裝目錄與 `app.asar`，不破壞數位簽章，應用程式自動更新後依然有效。
 - **零第三方依賴**：基於原生 Node.js（`>= 18`），無需 `npm install` 即可直接執行。
 - **嚴格防誤翻**：自動跳過 `<pre>`、`<code>`、`<textarea>`、`[contenteditable]`、終端機（`.xterm`）、程式碼編輯器、URL 與長段落，避免影響程式碼與 AI 對話內容。
-- **一鍵切換原文**：執行期間隨時按 `Alt + Shift + L` 在「譯文 / 英文原文」之間即時切換。
+- **一鍵切換原文**：執行期間隨時按 `Alt + Shift + L`（Windows/Linux）或 `Option + Shift + L`（macOS）在「譯文 / 英文原文」之間即時切換。
 - **詞典熱重載**：修改 `locales/` 下的 JSON 檔案，無需重新啟動應用程式即可即時更新介面。
 
 ## 快速開始
@@ -41,7 +41,7 @@ npm run poc
 node launcher/index.mjs --locale zh-TW
 ```
 
-若需手動指定 Antigravity 2.0 執行檔路徑，請加上 `--app "<路徑>"` 或設定環境變數 `ANTIGRAVITY_APP_PATH`。
+若需手動指定 Antigravity 2.0 執行檔路徑，請加上 `--app "<路徑>"`（macOS 可直接傳入 `/Applications/Antigravity.app`）或設定環境變數 `ANTIGRAVITY_APP_PATH`。
 
 ## 安全與隱私
 

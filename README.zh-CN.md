@@ -28,7 +28,7 @@ Antigravity 2.0 桌面端是 Electron 应用，每次自动更新都会覆盖安
 - **升级不会掉、零文件改动**：不修改 `app.asar` 与任何签名文件，应用升级后依然生效。
 - **零第三方依赖**：基于原生 Node.js（`>= 18`），无需 `npm install` 即可直接运行。
 - **严防误翻**：自动跳过 `<pre>`、`<code>`、`<textarea>`、`[contenteditable]`、终端（`.xterm`）、代码编辑器、URL 与长段落，避免污染代码与 AI 对话内容。
-- **一键切换原文**：运行期间随时按 `Alt + Shift + L` 在“译文 / 英文原文”之间实时切换。
+- **一键切换原文**：运行期间随时按 `Alt + Shift + L`（Windows/Linux）或 `Option + Shift + L`（macOS）在“译文 / 英文原文”之间实时切换。
 - **词典热重载**：修改 `locales/` 下任意 JSON 文件，无需重启软件即可实时生效。
 - **便于社区协作**：按功能模块拆分词典，配套自动化校验、未命中词条采集与 CI 检查。
 
@@ -56,10 +56,17 @@ Antigravity 2.0 桌面端是 Electron 应用，每次自动更新都会覆盖安
 npm run poc
 ```
 
-如果程序未能自动定位到可执行文件，请手动指定路径：
+如果程序未能自动定位到可执行文件，请手动指定路径（macOS 支持直接传入 `.app` 目录）：
 
 ```bash
+# Windows
 node launcher/index.mjs --poc --app "C:\Path\To\Antigravity.exe"
+
+# macOS（自动解析 .app 内的可执行文件）
+node launcher/index.mjs --poc --app "/Applications/Antigravity.app"
+
+# Linux
+node launcher/index.mjs --poc --app "/usr/bin/antigravity"
 ```
 
 ### 2. 启动并启用本地化界面
