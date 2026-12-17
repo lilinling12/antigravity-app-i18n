@@ -4,11 +4,11 @@
 
 **Antigravity 2.0 데스크톱용 비침투형·업데이트 안전 커뮤니티 다국어 언어 팩**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org/)
 [![CI](https://github.com/lilinling12/antigravity-app-i18n/actions/workflows/ci.yml/badge.svg)](https://github.com/lilinling12/antigravity-app-i18n/actions/workflows/ci.yml)
 
-[English](./README.md) | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja-JP.md) | **한국어**
+[English](../../README.md) | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja-JP.md) | **한국어** | [Español](./README.es-ES.md) | [Français](./README.fr-FR.md) | [Deutsch](./README.de-DE.md)
 
 </div>
 
@@ -45,7 +45,7 @@ Antigravity 2.0 데스크톱은 Electron 애플리케이션으로, 자동 업데
 | `fr-FR` | Français (프랑스어) | 786개 항목 + 70개 정규식 | 활성 |
 | `de-DE` | Deutsch (독일어) | 786개 항목 + 70개 정규식 | 활성 |
 
-다른 언어(`pt-BR`, `ru-RU`, `it-IT` 등) 추가 PR도 환영합니다. 자세한 내용은 [CONTRIBUTING.md](./CONTRIBUTING.md)를 참고하세요.
+다른 언어(`pt-BR`, `ru-RU`, `it-IT` 등) 추가 PR도 환영합니다. 자세한 내용은 [CONTRIBUTING.md](../../CONTRIBUTING.md)를 참고하세요.
 
 ## 빠른 시작
 
@@ -62,7 +62,7 @@ https://github.com/lilinling12/antigravity-app-i18n 의 llms.txt 를 참고해 A
 5. Antigravity 설치 파일은 절대 수정하지 말고, 생성된 바로가기 위치와 실행 방법을 알려주세요.
 ```
 
-> AI 에이전트 표준 매뉴얼: [`llms.txt`](./llms.txt)
+> AI 에이전트 표준 매뉴얼: [`llms.txt`](../../llms.txt)
 
 ### 방법 2: Git 없이 ZIP 한 줄 설치
 
@@ -195,7 +195,7 @@ antigravity-app-i18n/
 - **100% 오프라인**: 모든 번역은 로컬 `locales/` JSON 파일만 사용하며 어떠한 데이터도 외부 API로 전송하지 않습니다.
 - **완전한 원상 복구**: 평소처럼 Antigravity 2.0을 실행하기만 하면 흔적 없이 원래 영어 UI로 돌아갑니다.
 
-자세한 내용은 [SECURITY.md](./SECURITY.md)를 확인하세요.
+자세한 내용은 [SECURITY.md](../../SECURITY.md)를 확인하세요.
 
 ## 자주 묻는 질문 (FAQ)
 
@@ -213,8 +213,8 @@ antigravity-app-i18n/
 
 ## 기여하기
 
-번역 개선이나 새 언어 추가 PR을 환영합니다! 제출 전 [CONTRIBUTING.md](./CONTRIBUTING.md)와 [행동 강령](./CODE_OF_CONDUCT.md)을 읽어주세요.
+번역 개선이나 새 언어 추가 PR을 환영합니다! 제출 전 [CONTRIBUTING.md](../../CONTRIBUTING.md)와 [행동 강령](../../CODE_OF_CONDUCT.md)을 읽어주세요.
 
 ## 라이선스
 
-[MIT License](./LICENSE)
+[MIT License](../../LICENSE)

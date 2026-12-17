@@ -4,11 +4,11 @@
 
 **面向 Antigravity 2.0 桌面端的社群開源非侵入式語言包與執行期在地化工具**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org/)
 [![CI](https://github.com/lilinling12/antigravity-app-i18n/actions/workflows/ci.yml/badge.svg)](https://github.com/lilinling12/antigravity-app-i18n/actions/workflows/ci.yml)
 
-[English](./README.md) | [简体中文](./README.zh-CN.md) | **繁體中文** | [日本語](./README.ja-JP.md) | [한국어](./README.ko-KR.md)
+[English](../../README.md) | [简体中文](./README.zh-CN.md) | **繁體中文** | [日本語](./README.ja-JP.md) | [한국어](./README.ko-KR.md) | [Español](./README.es-ES.md) | [Français](./README.fr-FR.md) | [Deutsch](./README.de-DE.md)
 
 </div>
 
@@ -45,7 +45,7 @@ Antigravity 2.0 桌面端是 Electron 應用程式，每次自動更新都會覆
 | `fr-FR` | Français（法語） | 786 精確 + 70 正規表示式 | 維護中 |
 | `de-DE` | Deutsch（德語） | 786 精確 + 70 正規表示式 | 維護中 |
 
-歡迎提交 PR 新增更多語言（如 `pt-BR`、`ru-RU`、`it-IT` 等），詳見 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+歡迎提交 PR 新增更多語言（如 `pt-BR`、`ru-RU`、`it-IT` 等），詳見 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
 
 ## 快速開始
 
@@ -62,7 +62,7 @@ Antigravity 2.0 桌面端是 Electron 應用程式，每次自動更新都會覆
 5. 不要修改 Antigravity 安裝目錄中的任何檔案，完成後告訴我捷徑位置與啟動方式。
 ```
 
-> 供 AI Agent 讀取的標準化操作手冊：[`llms.txt`](./llms.txt)
+> 供 AI Agent 讀取的標準化操作手冊：[`llms.txt`](../../llms.txt)
 
 ### 方式二：無需 Git，直接下載 ZIP 一鍵安裝
 
@@ -195,7 +195,7 @@ antigravity-app-i18n/
 - **純離線詞典**：所有翻譯皆來自本機 `locales/` JSON 檔案，不會向任何外部 API 傳送介面或對話資料。
 - **隨時可還原**：以原本方式啟動 Antigravity 2.0 即可完全恢復原始英文介面，不殘留任何檔案修改。
 
-詳情請參閱 [SECURITY.md](./SECURITY.md)。
+詳情請參閱 [SECURITY.md](../../SECURITY.md)。
 
 ## 常見問題（FAQ）
 
@@ -213,8 +213,8 @@ antigravity-app-i18n/
 
 ## 參與貢獻
 
-歡迎透過 Issue 或 Pull Request 補充詞條、功能或新增語言包！提交前請參閱 [CONTRIBUTING.md](./CONTRIBUTING.md) 與 [行為準則](./CODE_OF_CONDUCT.md)。
+歡迎透過 Issue 或 Pull Request 補充詞條、功能或新增語言包！提交前請參閱 [CONTRIBUTING.md](../../CONTRIBUTING.md) 與 [行為準則](../../CODE_OF_CONDUCT.md)。
 
 ## 授權條款
 
-本專案採用 [MIT License](./LICENSE) 授權。
+本專案採用 [MIT License](../../LICENSE) 授權。

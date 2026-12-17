@@ -8,15 +8,12 @@
     "antigravity-i18n": "./launcher/index.mjs"
   },
   "files": [
+    "docs/",
     "launcher/",
     "locales/",
     "runtime/",
     "scripts/",
     "README.md",
-    "README.zh-CN.md",
-    "README.zh-TW.md",
-    "README.ja-JP.md",
-    "README.ko-KR.md",
     "llms.txt",
     "LICENSE"
   ],

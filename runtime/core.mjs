@@ -54,3 +54,16 @@ export function translateText(raw, { exactMap, regexRules = [], onMissing } = {}
   }
   return null;
 }
+
+export function filterLocaleCodes(codes, query, metaMap = {}) {
+  const q = (query || '').trim().toLowerCase();
+  if (!q) return [...codes];
+  return codes.filter((code) => {
+    const meta = metaMap[code] || { native: code, english: '' };
+    return (
+      code.toLowerCase().includes(q) ||
+      (meta.native || '').toLowerCase().includes(q) ||
+      (meta.english || '').toLowerCase().includes(q)
+    );
+  });
+}

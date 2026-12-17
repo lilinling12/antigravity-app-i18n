@@ -336,10 +336,14 @@ async function main() {
   const options = parseArgs(process.argv.slice(2));
   const appPath = findAntigravityExecutable(options.appPath, ROOT_DIR);
   const port = options.port || (await getFreeLocalPort());
-  const runtimeSource = fs.readFileSync(
-    path.join(ROOT_DIR, 'runtime', 'i18n-runtime.js'),
+  const pickerUiSource = fs.readFileSync(
+    path.join(ROOT_DIR, 'runtime', 'picker-ui.js'),
     'utf8'
   );
+  const runtimeSource = [
+    pickerUiSource,
+    fs.readFileSync(path.join(ROOT_DIR, 'runtime', 'i18n-runtime.js'), 'utf8'),
+  ].join('\n');
 
   console.log(`[launcher] 启动目标: ${appPath}`);
   console.log(`[launcher] 本地调试端口: 127.0.0.1:${port}`);

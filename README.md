@@ -8,7 +8,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org/)
 [![CI](https://github.com/lilinling12/antigravity-app-i18n/actions/workflows/ci.yml/badge.svg)](https://github.com/lilinling12/antigravity-app-i18n/actions/workflows/ci.yml)
 
-**English** | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja-JP.md) | [한국어](./README.ko-KR.md)
+**English** | [简体中文](./docs/i18n/README.zh-CN.md) | [繁體中文](./docs/i18n/README.zh-TW.md) | [日本語](./docs/i18n/README.ja-JP.md) | [한국어](./docs/i18n/README.ko-KR.md) | [Español](./docs/i18n/README.es-ES.md) | [Français](./docs/i18n/README.fr-FR.md) | [Deutsch](./docs/i18n/README.de-DE.md)
 
 </div>
 
@@ -28,7 +28,7 @@ Antigravity 2.0 Desktop is an Electron application whose auto-updater replaces t
 - **Upgrade-Safe & Zero File Modification**: Never touches `app.asar` or signed binaries. Survives every Antigravity update.
 - **Zero External Dependencies**: Pure Node.js (`>= 18`), runs immediately without `npm install`.
 - **Safe Content Isolation**: Automatically skips `<pre>`, `<code>`, `<textarea>`, `[contenteditable]`, terminals (`.xterm`), editors, URLs, and long paragraphs to avoid corrupting code or AI responses.
-- **In-App Language Switcher**: Press `Alt + Shift + K` (Windows/Linux) or `Option + Shift + K` (macOS) to switch live between `English`, `简体中文`, `繁體中文`, `日本語`, and `한국어` without restarting (persisted automatically).
+- **In-App Language Switcher (Command Palette)**: Press `Alt + Shift + K` (Windows/Linux) or `Option + Shift + K` (macOS) for a searchable, keyboard-navigable (`↑↓` / `Enter` / `Esc`) switcher across all 8 languages without restarting (persisted automatically).
 - **Instant Toggle**: Press `Alt + Shift + L` (Windows/Linux) or `Option + Shift + L` (macOS) anytime to switch between translated UI and original English.
 - **Hot Reload**: Edit files under `locales/` and see updates reflected live without restarting the app.
 - **Contributor-Friendly**: Modular JSON dictionaries, automated validation, missing-key collector, and CI checks.
@@ -171,19 +171,33 @@ You can also store a persistent custom app path in `config.local.json` (git-igno
 
 ```text
 antigravity-app-i18n/
-├── locales/                      # Modular translation dictionaries
+├── docs/
+│   └── i18n/                     # Localized README files (zh-CN/zh-TW/ja-JP/ko-KR/es-ES/fr-FR/de-DE)
+├── locales/                      # Modular translation dictionaries (7 languages, 100% key-aligned)
 │   ├── zh-CN/
-│   └── zh-TW/
+│   ├── zh-TW/
+│   ├── ja-JP/
+│   ├── ko-KR/
+│   ├── es-ES/
+│   ├── fr-FR/
+│   └── de-DE/
 ├── runtime/
-│   ├── core.mjs                  # Pure translation & filtering engine (unit-tested)
-│   └── i18n-runtime.js           # Browser/Electron DOM observer & hotkey runtime
+│   ├── core.mjs                  # Pure translation, filtering & locale search engine (unit-tested)
+│   ├── picker-ui.js              # Command-Palette Shadow DOM language switcher & toast UI
+│   └── i18n-runtime.js           # DOM MutationObserver translator & hotkey runtime
 ├── launcher/
-│   └── index.mjs                 # Cross-platform launcher & local CDP injector
+│   ├── index.mjs                 # Cross-platform launcher & local CDP injector
+│   ├── resolve-app.mjs           # Executable & macOS .app bundle resolver
+│   └── silent-win.vbs            # Windows silent launcher wrapper (no console window)
 ├── scripts/
-│   ├── validate-locales.mjs      # Schema, duplicate key, regex & placeholder validator
+│   ├── install-shortcut.mjs      # Cross-platform native shortcut installer
+│   ├── validate-locales.mjs      # Schema, duplicate key, regex & capture-group validator
+│   ├── lint.mjs                  # Zero-dependency syntax & formatting checker
+│   ├── test.mjs                  # Cross-platform test runner
 │   └── merge-missing.mjs         # Helper to extract new untranslated keys
 ├── test/                         # Zero-dependency Node.js test suite (node:test)
-└── .github/                      # CI workflows, Issue & PR templates
+├── llms.txt                      # Standard setup & contribution guide for AI Agents / CLIs
+└── .github/                      # 3-OS CI matrix, auto-release, Dependabot, Issue & PR templates
 ```
 
 ## Security & Privacy

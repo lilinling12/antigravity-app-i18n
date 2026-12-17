@@ -4,11 +4,11 @@
 
 **面向 Antigravity 2.0 桌面端的社区开源非侵入式语言包与运行时本地化工具**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org/)
 [![CI](https://github.com/lilinling12/antigravity-app-i18n/actions/workflows/ci.yml/badge.svg)](https://github.com/lilinling12/antigravity-app-i18n/actions/workflows/ci.yml)
 
-[English](./README.md) | **简体中文** | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja-JP.md) | [한국어](./README.ko-KR.md)
+[English](../../README.md) | **简体中文** | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja-JP.md) | [한국어](./README.ko-KR.md) | [Español](./README.es-ES.md) | [Français](./README.fr-FR.md) | [Deutsch](./README.de-DE.md)
 
 </div>
 
@@ -45,7 +45,7 @@ Antigravity 2.0 桌面端是 Electron 应用，每次自动更新都会覆盖安
 | `fr-FR` | Français（法语） | 786 精确 + 70 正则 | 维护中 |
 | `de-DE` | Deutsch（德语） | 786 精确 + 70 正则 | 维护中 |
 
-欢迎提交 PR 新增更多语言（如 `pt-BR`、`ru-RU`、`it-IT` 等），详见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+欢迎提交 PR 新增更多语言（如 `pt-BR`、`ru-RU`、`it-IT` 等），详见 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
 
 ## 快速开始
 
@@ -62,7 +62,7 @@ Antigravity 2.0 桌面端是 Electron 应用，每次自动更新都会覆盖安
 5. 不要修改 Antigravity 安装目录里的任何文件，完成后告诉我快捷方式位置和启动方法。
 ```
 
-> 供 AI Agent 读取的标准化操作手册：[`llms.txt`](./llms.txt)
+> 供 AI Agent 读取的标准化操作手册：[`llms.txt`](../../llms.txt)
 
 ### 方式二：无需 Git，直接下载 ZIP 一键安装
 
@@ -192,7 +192,7 @@ antigravity-app-i18n/
 - **纯离线词典**：所有翻译均来自本地 `locales/` JSON 文件，不会向任何外部服务发送界面或聊天数据。
 - **随时可还原**：直接按原方式启动 Antigravity 2.0 即可完全恢复原始英文界面，不残留任何文件修改。
 
-详情请阅读 [SECURITY.md](./SECURITY.md)。
+详情请阅读 [SECURITY.md](../../SECURITY.md)。
 
 ## 常见问题（FAQ）
 
@@ -210,8 +210,8 @@ antigravity-app-i18n/
 
 ## 参与贡献
 
-欢迎通过 Issue 或 Pull Request 完善翻译与功能！提交前请阅读 [CONTRIBUTING.md](./CONTRIBUTING.md) 和 [行为准则](./CODE_OF_CONDUCT.md)。
+欢迎通过 Issue 或 Pull Request 完善翻译与功能！提交前请阅读 [CONTRIBUTING.md](../../CONTRIBUTING.md) 和 [行为准则](../../CODE_OF_CONDUCT.md)。
 
 ## 开源协议
 
-本项目基于 [MIT License](./LICENSE) 开源。
+本项目基于 [MIT License](../../LICENSE) 开源。

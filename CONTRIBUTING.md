@@ -28,9 +28,9 @@ Translations live under `locales/<locale-code>/` and are split by UI area to red
 
 1. Copy `locales/zh-CN/` to `locales/<your-locale>/` (using BCP 47 tags such as `es-ES`, `fr-FR`, `de-DE`, `ru-RU`).
 2. Translate the values in all 7 JSON files.
-3. Register the locale label and switcher UI strings in `runtime/i18n-runtime.js` (`LOCALE_LABELS` and `PICKER_UI`).
+3. Register the locale metadata and switcher UI strings in `runtime/picker-ui.js` (`LOCALE_META` and `PICKER_UI`).
 4. Add the default shortcut name in `scripts/install-shortcut.mjs` (`getDefaultShortcutName`).
-5. Update the "Supported Locales" table in the README files (and optionally add `README.<locale>.md`).
+5. Update the "Supported Locales" table in `README.md` (and optionally add `docs/i18n/README.<locale>.md`).
 6. Run full validation locally:
    ```bash
    npm run lint

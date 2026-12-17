@@ -1,78 +1,16 @@
 /**
  * Antigravity 2.0 桌面端运行时 DOM 翻译引擎
  *
- * 特点：
- * - 幂等注入：支持热更新词典，不重复绑定监听器
- * - 保留原文：支持 Alt+Shift+L 一键切换译文 / 英文原文
- * - 应用内切语言：支持 Alt+Shift+K 呼出 Shadow DOM 语言切换面板，并记住上次选择
- * - 防误翻隔离：自动跳过代码块、终端、编辑器、输入框与长文本
+ * 职责：
+ * - DOM TreeWalker + MutationObserver 增量翻译与原文 WeakMap 缓存
+ * - 代码块/终端/编辑器/长文本防误翻隔离
+ * - localStorage 语言持久化与快捷键调度（Alt+Shift+K / Alt+Shift+L）
+ * - 弹窗与 Toast 渲染委托给独立模块 runtime/picker-ui.js
  */
 (function initAntigravityI18n() {
   const MAX_TEXT_LENGTH = 120;
   const STORAGE_KEY = '__antigravity_i18n_locale__';
   const TRANSLATABLE_ATTRS = ['placeholder', 'title', 'aria-label'];
-  const LOCALE_LABELS = {
-    en: 'English (Original)',
-    'zh-CN': '简体中文 (zh-CN)',
-    'zh-TW': '繁體中文 (zh-TW)',
-    'ja-JP': '日本語 (ja-JP)',
-    'ko-KR': '한국어 (ko-KR)',
-    'es-ES': 'Español (es-ES)',
-    'fr-FR': 'Français (fr-FR)',
-    'de-DE': 'Deutsch (de-DE)',
-  };
-  const PICKER_UI = {
-    en: {
-      title: 'Language Switcher',
-      hint: '{mod}+Shift+K Switch · {mod}+Shift+L Original · Esc Close',
-      switched: 'Language: {label}',
-    },
-    'zh-CN': {
-      title: '语言切换',
-      hint: '{mod}+Shift+K 切换语言 · {mod}+Shift+L 切换原文 · Esc 关闭',
-      switched: '已切换语言：{label}',
-    },
-    'zh-TW': {
-      title: '語言切換',
-      hint: '{mod}+Shift+K 切換語言 · {mod}+Shift+L 切換原文 · Esc 關閉',
-      switched: '已切換語言：{label}',
-    },
-    'ja-JP': {
-      title: '言語の切り替え',
-      hint: '{mod}+Shift+K 言語切替 · {mod}+Shift+L 原文切替 · Esc 閉じる',
-      switched: '言語を変更しました：{label}',
-    },
-    'ko-KR': {
-      title: '언어 전환',
-      hint: '{mod}+Shift+K 언어 전환 · {mod}+Shift+L 원문 전환 · Esc 닫기',
-      switched: '언어 변경됨: {label}',
-    },
-    'es-ES': {
-      title: 'Cambiar idioma',
-      hint: '{mod}+Shift+K Idioma · {mod}+Shift+L Original · Esc Cerrar',
-      switched: 'Idioma: {label}',
-    },
-    'fr-FR': {
-      title: 'Changer de langue',
-      hint: '{mod}+Shift+K Langue · {mod}+Shift+L Original · Échap Fermer',
-      switched: 'Langue : {label}',
-    },
-    'de-DE': {
-      title: 'Sprache wechseln',
-      hint: '{mod}+Shift+K Sprache · {mod}+Shift+L Original · Esc Schließen',
-      switched: 'Sprache: {label}',
-    },
-  };
-
-  function getPickerStrings(localeCode) {
-    const mod = /Mac|iPhone|iPad/i.test(navigator.platform || '') ? 'Option' : 'Alt';
-    const raw = PICKER_UI[localeCode] || PICKER_UI.en;
-    return {
-      title: raw.title,
-      hint: raw.hint.replaceAll('{mod}', mod),
-      switched: (label) => raw.switched.replace('{label}', label),
-    };
-  }
   const SKIP_TAGS = new Set([
     'SCRIPT',
     'STYLE',
@@ -110,8 +48,6 @@
     pendingNodes: new Set(),
     rafScheduled: false,
     hotkeyBound: false,
-    pickerHost: null,
-    toastTimer: null,
   };
   window.__ANTIGRAVITY_I18N_STATE__ = state;
 
@@ -338,56 +274,17 @@
     });
   }
 
-  function showToast(message) {
-    if (!document.body) return;
-    let host = document.getElementById('__antigravity_i18n_toast__');
-    if (!host) {
-      host = document.createElement('div');
-      host.id = '__antigravity_i18n_toast__';
-      host.setAttribute('data-i18n-ignore', 'true');
-      host.style.cssText =
-        'position:fixed;bottom:20px;right:20px;z-index:2147483647;pointer-events:none;';
-      host.attachShadow({ mode: 'open' });
-      document.body.appendChild(host);
-    }
-
-    host.shadowRoot.innerHTML = `
-      <style>
-        .toast {
-          font-family: system-ui, -apple-system, sans-serif;
-          font-size: 13px;
-          padding: 8px 14px;
-          border-radius: 8px;
-          background: rgba(24, 24, 27, 0.92);
-          color: #f4f4f5;
-          border: 1px solid rgba(255, 255, 255, 0.14);
-          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-        }
-      </style>
-      <div class="toast">${message}</div>
-    `;
-    clearTimeout(state.toastTimer);
-    state.toastTimer = setTimeout(() => {
-      if (host && host.parentNode) host.parentNode.removeChild(host);
-    }, 1800);
-  }
-
-  function closeLocalePicker() {
-    if (state.pickerHost && state.pickerHost.parentNode) {
-      state.pickerHost.parentNode.removeChild(state.pickerHost);
-    }
-    state.pickerHost = null;
-  }
-
   function setLocale(localeCode, { persist = true, notify = true } = {}) {
+    const uiModule = window.__ANTIGRAVITY_I18N_UI__;
+
     if (localeCode === 'en') {
       state.enabled = false;
       state.activeLocale = 'en';
       if (persist) saveLocale('en');
       walkAndTranslate(document.body);
-      if (notify) {
-        const ui = getPickerStrings('en');
-        showToast(ui.switched(LOCALE_LABELS.en));
+      if (notify && uiModule) {
+        const ui = uiModule.getPickerStrings('en');
+        uiModule.showToast(ui.switched(uiModule.getLocaleDisplayName('en')));
       }
       return 'en';
     }
@@ -401,133 +298,31 @@
     compileBundle(bundle);
     if (persist) saveLocale(localeCode);
     walkAndTranslate(document.body);
-    if (notify) {
-      const ui = getPickerStrings(localeCode);
-      showToast(ui.switched(LOCALE_LABELS[localeCode] || localeCode));
+    if (notify && uiModule) {
+      const ui = uiModule.getPickerStrings(localeCode);
+      uiModule.showToast(ui.switched(uiModule.getLocaleDisplayName(localeCode)));
     }
     return localeCode;
   }
 
   function openLocalePicker() {
-    if (!document.body) return;
-    if (state.pickerHost) {
-      closeLocalePicker();
-      return;
-    }
-
-    const host = document.createElement('div');
-    host.id = '__antigravity_i18n_picker__';
-    host.setAttribute('data-i18n-ignore', 'true');
-    host.style.cssText = 'position:fixed;inset:0;z-index:2147483646;';
-    const shadow = host.attachShadow({ mode: 'open' });
-
-    const currentUiLocale = state.enabled ? state.activeLocale : 'en';
-    const ui = getPickerStrings(currentUiLocale);
-    const available = ['en', ...Object.keys(state.locales).sort()];
-    const itemsHtml = available
-      .map((code) => {
-        const active =
-          (code === 'en' && !state.enabled) ||
-          (state.enabled && state.activeLocale === code);
-        const label = LOCALE_LABELS[code] || code;
-        return `<button class="item${active ? ' active' : ''}" data-locale="${code}">
-          <span>${label}</span>
-          <span class="badge">${active ? '✓' : ''}</span>
-        </button>`;
-      })
-      .join('');
-
-    shadow.innerHTML = `
-      <style>
-        .backdrop {
-          position: fixed;
-          inset: 0;
-          background: rgba(0, 0, 0, 0.45);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-family: system-ui, -apple-system, sans-serif;
-        }
-        .card {
-          width: 320px;
-          background: #18181b;
-          color: #f4f4f5;
-          border: 1px solid rgba(255, 255, 255, 0.14);
-          border-radius: 12px;
-          padding: 14px;
-          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-        }
-        .title {
-          font-size: 14px;
-          font-weight: 600;
-          margin: 0 0 10px 2px;
-          color: #fafafa;
-        }
-        .list {
-          display: flex;
-          flex-direction: column;
-          gap: 6px;
-        }
-        .item {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          width: 100%;
-          padding: 9px 12px;
-          border-radius: 8px;
-          border: 1px solid transparent;
-          background: rgba(255, 255, 255, 0.04);
-          color: #e4e4e7;
-          font-size: 13px;
-          cursor: pointer;
-          text-align: left;
-        }
-        .item:hover {
-          background: rgba(255, 255, 255, 0.1);
-        }
-        .item.active {
-          border-color: #60a5fa;
-          background: rgba(96, 165, 250, 0.16);
-          color: #ffffff;
-        }
-        .hint {
-          margin-top: 10px;
-          font-size: 11px;
-          color: #a1a1aa;
-          text-align: right;
-        }
-      </style>
-      <div class="backdrop">
-        <div class="card" role="dialog" aria-label="${ui.title}">
-          <div class="title">Antigravity App i18n · ${ui.title}</div>
-          <div class="list">${itemsHtml}</div>
-          <div class="hint">${ui.hint}</div>
-        </div>
-      </div>
-    `;
-
-    shadow.querySelector('.backdrop').addEventListener('click', (e) => {
-      if (e.target === e.currentTarget) closeLocalePicker();
+    const uiModule = window.__ANTIGRAVITY_I18N_UI__;
+    if (!uiModule) return;
+    uiModule.openPicker({
+      currentLocale: state.enabled ? state.activeLocale : 'en',
+      availableCodes: Object.keys(state.locales).sort(),
+      onSelect: (code) => setLocale(code, { persist: true, notify: true }),
     });
-    shadow.querySelectorAll('.item').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const code = btn.getAttribute('data-locale');
-        setLocale(code, { persist: true, notify: true });
-        closeLocalePicker();
-      });
-    });
-
-    document.body.appendChild(host);
-    state.pickerHost = host;
   }
 
   function ensureHotkey() {
     if (state.hotkeyBound) return;
     state.hotkeyBound = true;
     window.addEventListener('keydown', (event) => {
-      if (event.code === 'Escape' && state.pickerHost) {
+      const uiModule = window.__ANTIGRAVITY_I18N_UI__;
+      if (event.code === 'Escape' && uiModule?.isPickerOpen()) {
         event.preventDefault();
-        closeLocalePicker();
+        uiModule.closePicker();
         return;
       }
       if (event.altKey && event.shiftKey && event.code === 'KeyK') {

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   compileRegexRules,
+  filterLocaleCodes,
   looksLikeNonUiText,
   translateText,
 } from '../runtime/core.mjs';
@@ -52,4 +53,22 @@ test('translateText 未命中时触发 onMissing 回调且不误报 URL', () => 
   );
 
   assert.deepEqual(missing, ['Unknown Button']);
+});
+
+test('filterLocaleCodes 支持按代码、母语名与英文名不区分大小写搜索', () => {
+  const codes = ['en', 'zh-CN', 'zh-TW', 'ja-JP', 'ko-KR', 'de-DE'];
+  const meta = {
+    en: { native: 'English', english: 'Original' },
+    'zh-CN': { native: '简体中文', english: 'Simplified Chinese' },
+    'zh-TW': { native: '繁體中文', english: 'Traditional Chinese' },
+    'ja-JP': { native: '日本語', english: 'Japanese' },
+    'ko-KR': { native: '한국어', english: 'Korean' },
+    'de-DE': { native: 'Deutsch', english: 'German' },
+  };
+
+  assert.deepEqual(filterLocaleCodes(codes, '', meta), codes);
+  assert.deepEqual(filterLocaleCodes(codes, '中文', meta), ['zh-CN', 'zh-TW']);
+  assert.deepEqual(filterLocaleCodes(codes, 'jap', meta), ['ja-JP']);
+  assert.deepEqual(filterLocaleCodes(codes, 'DE', meta), ['de-DE']);
+  assert.deepEqual(filterLocaleCodes(codes, '한국', meta), ['ko-KR']);
 });

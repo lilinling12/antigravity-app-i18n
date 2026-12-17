@@ -4,11 +4,11 @@
 
 **Antigravity 2.0 デスクトップ向け・非侵襲＆アップデート耐性のコミュニティ多言語化ツール**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org/)
 [![CI](https://github.com/lilinling12/antigravity-app-i18n/actions/workflows/ci.yml/badge.svg)](https://github.com/lilinling12/antigravity-app-i18n/actions/workflows/ci.yml)
 
-[English](./README.md) | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md) | **日本語** | [한국어](./README.ko-KR.md)
+[English](../../README.md) | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md) | **日本語** | [한국어](./README.ko-KR.md) | [Español](./README.es-ES.md) | [Français](./README.fr-FR.md) | [Deutsch](./README.de-DE.md)
 
 </div>
 
@@ -45,7 +45,7 @@ Antigravity 2.0 デスクトップは Electron アプリであり、自動アッ
 | `fr-FR` | Français (フランス語) | 786 語句 + 70 正規表現 | アクティブ |
 | `de-DE` | Deutsch (ドイツ語) | 786 語句 + 70 正規表現 | アクティブ |
 
-他の言語（`pt-BR`、`ru-RU`、`it-IT` など）の追加 PR も歓迎します。詳細は [CONTRIBUTING.md](./CONTRIBUTING.md) をご覧ください。
+他の言語（`pt-BR`、`ru-RU`、`it-IT` など）の追加 PR も歓迎します。詳細は [CONTRIBUTING.md](../../CONTRIBUTING.md) をご覧ください。
 
 ## クイックスタート
 
@@ -62,7 +62,7 @@ https://github.com/lilinling12/antigravity-app-i18n の llms.txt に従って An
 5. Antigravity のインストールファイルは一切変更せず、作成場所と起動方法を案内する。
 ```
 
-> AI エージェント向け仕様書：[`llms.txt`](./llms.txt)
+> AI エージェント向け仕様書：[`llms.txt`](../../llms.txt)
 
 ### 方法 2：Git 不要・ZIP から 1 行インストール
 
@@ -195,7 +195,7 @@ antigravity-app-i18n/
 - **完全オフライン**：すべての翻訳はローカルの `locales/` JSON のみを使用し、外部 API へのデータ送信は一切行いません。
 - **いつでも復元可能**：通常どおり Antigravity 2.0 を起動するだけで、痕跡を残さず元の英語 UI に戻せます。
 
-詳細は [SECURITY.md](./SECURITY.md) を参照してください。
+詳細は [SECURITY.md](../../SECURITY.md) を参照してください。
 
 ## よくある質問（FAQ）
 
@@ -213,8 +213,8 @@ antigravity-app-i18n/
 
 ## コントリビューション
 
-翻訳の改善や新言語の追加 PR を歓迎します！事前に [CONTRIBUTING.md](./CONTRIBUTING.md) と [行動規範](./CODE_OF_CONDUCT.md) をご確認ください。
+翻訳の改善や新言語の追加 PR を歓迎します！事前に [CONTRIBUTING.md](../../CONTRIBUTING.md) と [行動規範](../../CODE_OF_CONDUCT.md) をご確認ください。
 
 ## ライセンス
 
-[MIT License](./LICENSE)
+[MIT License](../../LICENSE)
