@@ -49,8 +49,8 @@ Antigravity 2.0 桌面端是 Electron 应用，每次自动更新都会覆盖安
 
 ```text
 请参考 https://github.com/lilinling12/antigravity-app-i18n 中的 llms.txt 帮我安装 Antigravity 2.0 桌面端中文语言包：
-1. 检查本机 Node.js (>= 18) 与 git 是否可用；
-2. 将仓库克隆到一个稳定的本地目录（若已存在则 git pull 更新）；
+1. 检查本机 Node.js (>= 18) 是否可用（无需强制安装 git）；
+2. 将项目下载到稳定的本地目录（有 git 则 git clone / git pull，没有 git 则直接下载并解压 `https://github.com/lilinling12/antigravity-app-i18n/archive/refs/heads/main.zip`）；
 3. 运行 `npm run lint`、`npm run validate` 和 `npm test` 确认正常；
 4. 运行 `npm run install:shortcut`（如需繁体中文请加 `-- --locale zh-TW`）自动创建当前系统的启动图标；
 5. 不要修改 Antigravity 安装目录里的任何文件，完成后告诉我快捷方式位置和启动方法。
@@ -58,7 +58,21 @@ Antigravity 2.0 桌面端是 Electron 应用，每次自动更新都会覆盖安
 
 > 供 AI Agent 读取的标准化操作手册：[`llms.txt`](./llms.txt)
 
-### 方式二：手动安装
+### 方式二：无需 Git，直接下载 ZIP 一键安装
+
+无需安装 `git`，只要有 [Node.js](https://nodejs.org/) `>= 18.0.0` 即可。你可以直接下载 [main.zip](https://github.com/lilinling12/antigravity-app-i18n/archive/refs/heads/main.zip) 解压后运行 `node scripts/install-shortcut.mjs`，或者直接复制下面一行命令：
+
+**Windows (PowerShell)：**
+```powershell
+irm https://github.com/lilinling12/antigravity-app-i18n/archive/refs/heads/main.zip -OutFile "$env:TEMP\agy-i18n.zip"; Expand-Archive "$env:TEMP\agy-i18n.zip" "$env:USERPROFILE\antigravity-app-i18n" -Force; node "$env:USERPROFILE\antigravity-app-i18n\antigravity-app-i18n-main\scripts\install-shortcut.mjs"
+```
+
+**macOS / Linux：**
+```bash
+curl -fsSL https://github.com/lilinling12/antigravity-app-i18n/archive/refs/heads/main.zip -o /tmp/agy-i18n.zip && unzip -qo /tmp/agy-i18n.zip -d "$HOME/antigravity-app-i18n" && node "$HOME/antigravity-app-i18n/antigravity-app-i18n-main/scripts/install-shortcut.mjs"
+```
+
+### 方式三：手动克隆与开发调试
 
 #### 环境要求
 

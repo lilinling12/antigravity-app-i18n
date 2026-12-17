@@ -33,8 +33,8 @@
 
 ```text
 請參考 https://github.com/lilinling12/antigravity-app-i18n 中的 llms.txt 幫我安裝 Antigravity 2.0 桌面端繁體中文語言包：
-1. 檢查本機 Node.js (>= 18) 與 git 是否可用；
-2. 將儲存庫複製到穩定的本機目錄（若已存在則 git pull 更新）；
+1. 檢查本機 Node.js (>= 18) 是否可用（無需強制安裝 git）；
+2. 將專案下載到穩定的本機目錄（有 git 則 git clone / git pull，沒有 git 則直接下載並解壓縮 `https://github.com/lilinling12/antigravity-app-i18n/archive/refs/heads/main.zip`）；
 3. 執行 `npm run lint`、`npm run validate` 與 `npm test` 確認正常；
 4. 執行 `npm run install:shortcut -- --locale zh-TW` 自動建立目前系統的啟動圖示；
 5. 不要修改 Antigravity 安裝目錄中的任何檔案，完成後告訴我捷徑位置與啟動方式。
@@ -42,7 +42,15 @@
 
 > 供 AI Agent 讀取的標準化操作手冊：[`llms.txt`](./llms.txt)
 
-### 方式二：手動安裝
+### 方式二：無需 Git，直接下載 ZIP 安裝
+
+無需安裝 `git`，只要有 Node.js `>= 18.0.0` 即可直接下載 [main.zip](https://github.com/lilinling12/antigravity-app-i18n/archive/refs/heads/main.zip) 解壓縮並執行：
+
+```bash
+node scripts/install-shortcut.mjs --locale zh-TW
+```
+
+### 方式三：手動安裝
 
 #### 1. 連通性測試（PoC）
 

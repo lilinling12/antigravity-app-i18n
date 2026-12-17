@@ -49,8 +49,8 @@ Copy and paste the prompt below into **Antigravity**, **Codex**, **Claude Code**
 
 ```text
 Please install https://github.com/lilinling12/antigravity-app-i18n for me following its llms.txt guide:
-1. Check that Node.js >= 18 and git are available.
-2. Clone the repo to a stable local folder (or git pull if it already exists).
+1. Check that Node.js >= 18 is available (git is optional).
+2. Download the repo to a stable local folder (use `git clone` / `git pull` if git is installed, otherwise download and extract `https://github.com/lilinling12/antigravity-app-i18n/archive/refs/heads/main.zip`).
 3. Run `npm run lint`, `npm run validate`, and `npm test` to verify.
 4. Run `npm run install:shortcut` (change to `-- --locale zh-TW` for Traditional Chinese) to create the native shortcut on my OS.
 5. Do not modify any Antigravity installation files. Tell me where the shortcut was created and how to launch it.
@@ -58,7 +58,21 @@ Please install https://github.com/lilinling12/antigravity-app-i18n for me follow
 
 > AI Agent spec file: [`llms.txt`](./llms.txt)
 
-### Option B: Manual Setup
+### Option B: One-Line Install Without Git (ZIP Download)
+
+No `git` required — just [Node.js](https://nodejs.org/) `>= 18.0.0`. You can either manually download & unzip [main.zip](https://github.com/lilinling12/antigravity-app-i18n/archive/refs/heads/main.zip) and run `node scripts/install-shortcut.mjs`, or run one command:
+
+**Windows (PowerShell):**
+```powershell
+irm https://github.com/lilinling12/antigravity-app-i18n/archive/refs/heads/main.zip -OutFile "$env:TEMP\agy-i18n.zip"; Expand-Archive "$env:TEMP\agy-i18n.zip" "$env:USERPROFILE\antigravity-app-i18n" -Force; node "$env:USERPROFILE\antigravity-app-i18n\antigravity-app-i18n-main\scripts\install-shortcut.mjs"
+```
+
+**macOS / Linux:**
+```bash
+curl -fsSL https://github.com/lilinling12/antigravity-app-i18n/archive/refs/heads/main.zip -o /tmp/agy-i18n.zip && unzip -qo /tmp/agy-i18n.zip -d "$HOME/antigravity-app-i18n" && node "$HOME/antigravity-app-i18n/antigravity-app-i18n-main/scripts/install-shortcut.mjs"
+```
+
+### Option C: Manual Setup (With Git)
 
 #### Prerequisites
 

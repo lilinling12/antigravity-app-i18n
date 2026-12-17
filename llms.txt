@@ -15,8 +15,10 @@
 
 When a user asks an AI agent (Antigravity, Codex, Claude Code, Gemini CLI, Cursor, etc.) to install this language pack:
 
-1. Check Node.js version (`node -v` must be `>= 18.0.0`) and `git --version`.
-2. Clone the repository into a stable user directory (e.g. `~/antigravity-app-i18n` on macOS/Linux or `%USERPROFILE%\antigravity-app-i18n` on Windows). If already cloned, run `git pull`.
+1. Check Node.js version (`node -v` must be `>= 18.0.0`). `git` is optional.
+2. Fetch the repository into a stable user directory (e.g. `~/antigravity-app-i18n` on macOS/Linux or `%USERPROFILE%\antigravity-app-i18n` on Windows):
+   - If `git` is installed: `git clone https://github.com/lilinling12/antigravity-app-i18n.git` (or `git pull` if already cloned).
+   - If `git` is NOT installed: download and extract `https://github.com/lilinling12/antigravity-app-i18n/archive/refs/heads/main.zip` (using PowerShell `Invoke-WebRequest` + `Expand-Archive` on Windows, or `curl` + `unzip` on macOS/Linux).
 3. Verify repository integrity (no `npm install` needed):
    - `npm run lint`
    - `npm run validate`
