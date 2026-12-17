@@ -250,5 +250,25 @@
   {
     "pattern": "^Reading (.+)$",
     "replace": "正在讀取 $1"
+  },
+  {
+    "pattern": "^(\\d+) pinned conversations?$",
+    "replace": "$1 個釘選對話"
+  },
+  {
+    "pattern": "^(\\d+)/(\\d+) steps$",
+    "replace": "$1/$2 步"
+  },
+  {
+    "pattern": "^(\\d+)/(\\d+) steps\\. Show plan$",
+    "replace": "$1/$2 步，檢視計畫"
+  },
+  {
+    "pattern": "^Model unavailable, retrying in (\\d+s) \\(attempt (\\d+)/(\\d+)\\)$",
+    "replace": "模型暫不可用，$1 後重試（第 $2/$3 次）"
+  },
+  {
+    "pattern": "^Models within this group: (.+)$",
+    "replace": "該分組包含模型：$1"
   }
 ]

@@ -114,5 +114,9 @@
   "Agent Edits": "智能体修改",
   "Revert file changes": "还原文件变更",
   "Hide Whitespace Changes": "隐藏空白变更",
-  "Show Whitespace Changes": "显示空白变更"
+  "Show Whitespace Changes": "显示空白变更",
+  "Pin Entire Project": "置顶整个项目",
+  "Pin This Conversation": "置顶当前对话",
+  "Pinned Actions": "已置顶操作",
+  "Settings → Proxy": "设置 → 代理"
 }

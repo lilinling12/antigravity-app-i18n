@@ -108,5 +108,9 @@
   "Set up or change a remote automation in chat": "在对话中配置或修改远程自动化",
   "Connect an account so the agent can run automations while you're offline.": "连接账号，使智能体可在你离线时运行自动化任务。",
   "Creates a local automation that runs on this computer": "创建一个在本机运行的本地自动化任务",
-  "Describe what should run and when — the agent will ask any follow-up questions and configure the schedule for you.": "描述需要运行的任务和时间——智能体会向你确认细节并自动配置计划。"
+  "Describe what should run and when — the agent will ask any follow-up questions and configure the schedule for you.": "描述需要运行的任务和时间——智能体会向你确认细节并自动配置计划。",
+  "Conversation Archived": "对话已归档",
+  "Conversation Archived: View archived in the sidebar (Customize Sidebar)": "对话已归档：可在侧边栏查看已归档对话（自定义侧边栏）",
+  "Explored file, ran commands": "已查看文件并执行命令",
+  "Switch to RTL text direction": "切换为从右到左文本方向"
 }

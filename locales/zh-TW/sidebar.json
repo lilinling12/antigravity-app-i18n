@@ -114,5 +114,9 @@
   "Agent Edits": "代理修改",
   "Revert file changes": "還原檔案變更",
   "Hide Whitespace Changes": "隱藏空白變更",
-  "Show Whitespace Changes": "顯示空白變更"
+  "Show Whitespace Changes": "顯示空白變更",
+  "Pin Entire Project": "釘選整個專案",
+  "Pin This Conversation": "釘選目前對話",
+  "Pinned Actions": "已釘選動作",
+  "Settings → Proxy": "設定 → 代理伺服器"
 }

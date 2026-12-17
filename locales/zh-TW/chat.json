@@ -108,5 +108,9 @@
   "Set up or change a remote automation in chat": "於對話中設定或修改遠端自動化",
   "Connect an account so the agent can run automations while you're offline.": "連線帳號，使代理可於你離線時執行自動化任務。",
   "Creates a local automation that runs on this computer": "建立一個於本機執行的本機自動化任務",
-  "Describe what should run and when — the agent will ask any follow-up questions and configure the schedule for you.": "描述需要執行的任務與時間——代理會向你確認細節並自動設定排程。"
+  "Describe what should run and when — the agent will ask any follow-up questions and configure the schedule for you.": "描述需要執行的任務與時間——代理會向你確認細節並自動設定排程。",
+  "Conversation Archived": "對話已封存",
+  "Conversation Archived: View archived in the sidebar (Customize Sidebar)": "對話已封存：可於側邊欄檢視已封存對話（自訂側邊欄）",
+  "Explored file, ran commands": "已檢視檔案並執行指令",
+  "Switch to RTL text direction": "切換為由右至左文字方向"
 }

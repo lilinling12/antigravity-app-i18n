@@ -250,5 +250,25 @@
   {
     "pattern": "^Reading (.+)$",
     "replace": "正在读取 $1"
+  },
+  {
+    "pattern": "^(\\d+) pinned conversations?$",
+    "replace": "$1 个置顶对话"
+  },
+  {
+    "pattern": "^(\\d+)/(\\d+) steps$",
+    "replace": "$1/$2 步"
+  },
+  {
+    "pattern": "^(\\d+)/(\\d+) steps\\. Show plan$",
+    "replace": "$1/$2 步，查看计划"
+  },
+  {
+    "pattern": "^Model unavailable, retrying in (\\d+s) \\(attempt (\\d+)/(\\d+)\\)$",
+    "replace": "模型暂不可用，$1 后重试（第 $2/$3 次）"
+  },
+  {
+    "pattern": "^Models within this group: (.+)$",
+    "replace": "该分组包含模型：$1"
   }
 ]
