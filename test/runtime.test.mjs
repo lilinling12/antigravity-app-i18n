@@ -4,6 +4,7 @@ import {
   compileRegexRules,
   escapeHtml,
   filterLocaleCodes,
+  isMonospaceFontFamily,
   looksLikeNonUiText,
   translateText,
 } from '../runtime/core.mjs';
@@ -79,4 +80,12 @@ test('escapeHtml 正确转义 HTML 特殊字符防止 XSS', () => {
     escapeHtml('<script>"alert(\'xss\')" & test</script>'),
     '&lt;script&gt;&quot;alert(&#39;xss&#39;)&quot; &amp; test&lt;/script&gt;'
   );
+});
+
+test('isMonospaceFontFamily 准确识别代码查看器与终端的等宽字体', () => {
+  assert.equal(isMonospaceFontFamily('ui-monospace, SFMono-Regular, Menlo, monospace'), true);
+  assert.equal(isMonospaceFontFamily('"JetBrains Mono", Consolas, monospace'), true);
+  assert.equal(isMonospaceFontFamily('"Roboto Mono", Courier'), true);
+  assert.equal(isMonospaceFontFamily('"Google Sans", Inter, system-ui, sans-serif'), false);
+  assert.equal(isMonospaceFontFamily(''), false);
 });

@@ -12,4 +12,5 @@ export const {
   translateText,
   filterLocaleCodes,
   escapeHtml,
+  isMonospaceFontFamily,
 } = core;

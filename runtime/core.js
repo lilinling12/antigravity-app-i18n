@@ -81,6 +81,13 @@
       .replaceAll("'", '&#39;');
   }
 
+  function isMonospaceFontFamily(fontFamily) {
+    if (!fontFamily || typeof fontFamily !== 'string') return false;
+    return /\b(monospace|ui-monospace|consolas|menlo|monaco|courier|fira\s*code|jetbrains\s*mono|source\s*code|roboto\s*mono|cascadia|sf\s*mono|inconsolata|hack|ubuntu\s*mono)\b/i.test(
+      fontFamily
+    );
+  }
+
   globalScope.__ANTIGRAVITY_I18N_CORE__ = {
     MAX_TEXT_LENGTH,
     looksLikeNonUiText,
@@ -88,5 +95,6 @@
     translateText,
     filterLocaleCodes,
     escapeHtml,
+    isMonospaceFontFamily,
   };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

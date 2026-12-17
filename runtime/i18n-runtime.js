@@ -30,6 +30,17 @@
     '.xterm',
     '.monaco-editor',
     '.ProseMirror',
+    '.cm-editor',
+    '.cm-content',
+    '.shiki',
+    '[data-line]',
+    '[data-line-number]',
+    '[class*="code-block"]',
+    '[class*="codeBlock"]',
+    '[class*="file-viewer"]',
+    '[class*="fileViewer"]',
+    '[class*="diff-line"]',
+    '[class*="diffLine"]',
   ];
 
   const state = window.__ANTIGRAVITY_I18N_STATE__ || {
@@ -42,12 +53,16 @@
     regexRules: [],
     originalTextMap: new WeakMap(),
     originalAttrMap: new WeakMap(),
+    monospaceCache: new WeakMap(),
     missingKeys: new Set(),
     observer: null,
     pendingNodes: new Set(),
     rafScheduled: false,
     hotkeyBound: false,
   };
+  if (!state.monospaceCache) {
+    state.monospaceCache = new WeakMap();
+  }
   window.__ANTIGRAVITY_I18N_STATE__ = state;
 
   function readSavedLocale() {
@@ -75,12 +90,28 @@
     state.regexRules = getCore().compileRegexRules((bundle && bundle.regex) || []);
   }
 
+  function isMonospaceElement(el) {
+    if (state.monospaceCache.has(el)) {
+      return state.monospaceCache.get(el);
+    }
+    let result = false;
+    try {
+      const style = window.getComputedStyle(el);
+      result = getCore().isMonospaceFontFamily(style && style.fontFamily);
+    } catch {
+      result = false;
+    }
+    state.monospaceCache.set(el, result);
+    return result;
+  }
+
   function isIgnoredElement(el) {
     if (!el || el.nodeType !== Node.ELEMENT_NODE) return false;
     if (SKIP_TAGS.has(el.tagName)) return true;
     for (const selector of IGNORE_SELECTORS) {
       if (el.closest && el.closest(selector)) return true;
     }
+    if (isMonospaceElement(el)) return true;
     return false;
   }
 
