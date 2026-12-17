@@ -230,5 +230,25 @@
   {
     "pattern": "^Thinking for (.+)$",
     "replace": "已思考 $1"
+  },
+  {
+    "pattern": "^\\+(\\d+) more lines$",
+    "replace": "还有 $1 行"
+  },
+  {
+    "pattern": "^Preparing tool calls \\((\\d+)\\)$",
+    "replace": "正在准备工具调用 ($1)"
+  },
+  {
+    "pattern": "^Line (\\d+) → (\\d+)$",
+    "replace": "第 $1 → $2 行"
+  },
+  {
+    "pattern": "^Editing (.+)$",
+    "replace": "正在编辑 $1"
+  },
+  {
+    "pattern": "^Reading (.+)$",
+    "replace": "正在读取 $1"
   }
 ]
