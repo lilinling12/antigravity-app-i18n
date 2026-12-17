@@ -7,18 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-- Multi-language documentation (`README.md`, `README.zh-CN.md`, `README.zh-TW.md`).
-- Traditional Chinese (`zh-TW`) locale dictionary.
-- Open-source governance docs (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`).
-- GitHub Issue forms, PR template, and multi-version Node.js CI matrix.
-- Zero-dependency unit tests using `node:test` and modular `runtime/core.mjs`.
-- `.editorconfig` and `.gitattributes` for consistent cross-platform formatting.
-
-## [0.1.0] - 2026-12-09
+## [0.1.0] - 2026-12-17
 
 ### Added
-- Initial cross-platform zero-dependency launcher with local CDP injection (`launcher/index.mjs`).
-- Runtime DOM translator with content-area isolation, hot reload, and `Alt+Shift+L` toggle (`runtime/i18n-runtime.js`).
-- Initial Simplified Chinese (`zh-CN`) dictionary (80 exact entries and 5 regex rules).
-- Locale validator (`scripts/validate-locales.mjs`) and missing-key extractor (`scripts/merge-missing.mjs`).
+- **Zero-dependency cross-platform launcher & local CDP injector** (`launcher/index.mjs`, `launcher/resolve-app.mjs`), including automatic macOS `.app` bundle resolution and reload auto-re-injection.
+- **Non-invasive runtime DOM translator** (`runtime/i18n-runtime.js`, `runtime/core.mjs`) with content-area isolation, live dictionary hot reload, and `Alt+Shift+L` / `Option+Shift+L` instant English toggle.
+- **One-command desktop shortcut installer** (`scripts/install-shortcut.mjs`, `launcher/silent-win.vbs`) for Windows (silent no-console `.lnk`), macOS (`.app`), and Linux (`.desktop`).
+- **Complete Simplified & Traditional Chinese dictionaries** (`zh-CN` and `zh-TW`, 100% key-aligned): **786 exact entries + 70 dynamic regex rules** covering sidebar, settings, voice mode, browser/cookie manager, shortcuts, marketplace, remote environments, diff review, and chat controls.
+- **AI-First setup support**: `llms.txt` and one-prompt setup instructions for Antigravity, Codex, Claude Code, Gemini CLI, and Cursor.
+- **Multi-language documentation & open-source governance**: `README.md`, `README.zh-CN.md`, `README.zh-TW.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, Issue/PR templates, Dependabot, and automated Release workflow.
+- **Zero-dependency test & verification suite**: `npm run lint`, `npm run validate`, `npm test` (`node:test`) running across Ubuntu, macOS, and Windows on Node.js 18, 20, and 22.

@@ -8,10 +8,12 @@ Thank you for considering contributing to **Antigravity App i18n**!
 Translations live under `locales/<locale-code>/` and are split by UI area to reduce merge conflicts:
 
 - `common.json`: Common buttons, actions, and statuses
-- `sidebar.json`: Left navigation sidebar & auxiliary pane titles
-- `settings.json`: Global & project-level settings
-- `chat.json`: Chat canvas controls, prompts, and context menus
-- `regex.json`: Dynamic strings with variables (e.g., counts or timestamps)
+- `sidebar.json`: Left navigation sidebar, workspaces, and auxiliary pane titles
+- `settings.json`: Global & project-level settings, voice, browser, and remote environments
+- `chat.json`: Chat canvas controls, prompts, queues, and context menus
+- `shortcuts.json`: Keyboard shortcuts & command palette action names
+- `marketplace.json`: Plugin marketplace categories, skills, and MCP server UI
+- `regex.json`: Dynamic strings with variables (e.g., counts, timers, or quotas)
 
 ### Rules for Locale Files / 词典规范
 

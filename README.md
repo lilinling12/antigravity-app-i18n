@@ -34,10 +34,10 @@ Antigravity 2.0 Desktop is an Electron application whose auto-updater replaces t
 
 ## Supported Locales
 
-| Locale | Language | Status |
-| :--- | :--- | :--- |
-| `zh-CN` | 简体中文 (Simplified Chinese) | Active |
-| `zh-TW` | 繁體中文 (Traditional Chinese) | Active |
+| Locale | Language | Coverage | Status |
+| :--- | :--- | :--- | :--- |
+| `zh-CN` | 简体中文 (Simplified Chinese) | 786 exact + 70 regex | Active |
+| `zh-TW` | 繁體中文 (Traditional Chinese) | 786 exact + 70 regex | Active |
 
 Want to add another language (e.g., `ja-JP`, `ko-KR`, `de-DE`)? See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
