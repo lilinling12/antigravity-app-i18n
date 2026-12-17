@@ -26,6 +26,7 @@
       empty: 'No matching language',
       navHint: 'Navigate',
       applyHint: 'Select',
+      originalHint: 'Original',
       closeHint: 'Close',
       switched: 'Language: {label}',
     },
@@ -35,6 +36,7 @@
       empty: '未找到匹配的语言',
       navHint: '选择',
       applyHint: '确认',
+      originalHint: '原文',
       closeHint: '关闭',
       switched: '已切换语言：{label}',
     },
@@ -44,6 +46,7 @@
       empty: '找不到符合的語言',
       navHint: '選擇',
       applyHint: '確認',
+      originalHint: '原文',
       closeHint: '關閉',
       switched: '已切換語言：{label}',
     },
@@ -53,6 +56,7 @@
       empty: '一致する言語が見つかりません',
       navHint: '移動',
       applyHint: '決定',
+      originalHint: '原文',
       closeHint: '閉じる',
       switched: '言語を変更しました：{label}',
     },
@@ -62,6 +66,7 @@
       empty: '일치하는 언어가 없습니다',
       navHint: '이동',
       applyHint: '선택',
+      originalHint: '원문',
       closeHint: '닫기',
       switched: '언어 변경됨: {label}',
     },
@@ -71,6 +76,7 @@
       empty: 'No se encontraron idiomas',
       navHint: 'Navegar',
       applyHint: 'Seleccionar',
+      originalHint: 'Original',
       closeHint: 'Cerrar',
       switched: 'Idioma: {label}',
     },
@@ -80,6 +86,7 @@
       empty: 'Aucune langue correspondante',
       navHint: 'Naviguer',
       applyHint: 'Choisir',
+      originalHint: 'Original',
       closeHint: 'Fermer',
       switched: 'Langue : {label}',
     },
@@ -89,6 +96,7 @@
       empty: 'Keine passende Sprache gefunden',
       navHint: 'Navigieren',
       applyHint: 'Auswählen',
+      originalHint: 'Original',
       closeHint: 'Schließen',
       switched: 'Sprache: {label}',
     },
@@ -178,6 +186,7 @@
     const shadow = host.attachShadow({ mode: 'open' });
 
     const ui = getPickerStrings(currentLocale);
+    const modKey = /Mac|iPhone|iPad/i.test(navigator.platform || '') ? 'Option' : 'Alt';
     const allCodes = ['en', ...availableCodes];
     let filteredCodes = [...allCodes];
     let focusedIndex = Math.max(0, filteredCodes.indexOf(currentLocale));
@@ -202,7 +211,7 @@
           to { opacity: 1; }
         }
         .card {
-          width: 420px;
+          width: 460px;
           max-width: calc(100vw - 32px);
           background: #141519;
           color: #f4f4f5;
@@ -322,6 +331,8 @@
           display: flex;
           align-items: center;
           justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 8px;
           padding: 9px 14px;
           border-top: 1px solid rgba(255, 255, 255, 0.08);
           background: rgba(255, 255, 255, 0.02);
@@ -392,8 +403,9 @@
           </div>
           <div class="list" role="listbox"></div>
           <div class="footer">
-            <span>Antigravity i18n · ${escapeHtml(ui.title)}</span>
+            <span class="key-item"><kbd>${modKey}+Shift+K</kbd> ${escapeHtml(ui.title)}</span>
             <div class="footer-keys">
+              <span class="key-item"><kbd>${modKey}+Shift+L</kbd> ${escapeHtml(ui.originalHint)}</span>
               <span class="key-item"><kbd>↑↓</kbd> ${escapeHtml(ui.navHint)}</span>
               <span class="key-item"><kbd>Enter</kbd> ${escapeHtml(ui.applyHint)}</span>
               <span class="key-item"><kbd>Esc</kbd> ${escapeHtml(ui.closeHint)}</span>
