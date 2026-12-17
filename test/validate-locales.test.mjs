@@ -5,7 +5,10 @@ import { validateLocales } from '../scripts/validate-locales.mjs';
 test('所有语言包通过结构、重复 key 与捕获组校验', () => {
   const result = validateLocales();
   assert.equal(result.ok, true, result.errors.join('\n'));
-  assert.ok(result.summary.length >= 4, '应至少包含 zh-CN、zh-TW、ja-JP、ko-KR 四个语言包');
+  assert.ok(
+    result.summary.length >= 7,
+    '应至少包含 zh-CN、zh-TW、ja-JP、ko-KR、es-ES、fr-FR、de-DE 七个语言包'
+  );
 });
 
 test('所有语言包的精确词条键与 zh-CN 基准保持 100% 对齐', () => {

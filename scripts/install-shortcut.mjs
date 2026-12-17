@@ -33,6 +33,9 @@ function getDefaultShortcutName(locale) {
   if (locale === 'zh-TW') return 'Antigravity (繁體中文)';
   if (locale === 'ja-JP') return 'Antigravity (日本語)';
   if (locale === 'ko-KR') return 'Antigravity (한국어)';
+  if (locale === 'es-ES') return 'Antigravity (Español)';
+  if (locale === 'fr-FR') return 'Antigravity (Français)';
+  if (locale === 'de-DE') return 'Antigravity (Deutsch)';
   return `Antigravity (${locale})`;
 }
 

@@ -41,8 +41,11 @@ Antigravity 2.0 桌面端是 Electron 應用程式，每次自動更新都會覆
 | `zh-TW` | 繁體中文 | 786 精確 + 70 正規表示式 | 維護中 |
 | `ja-JP` | 日本語（日語） | 786 精確 + 70 正規表示式 | 維護中 |
 | `ko-KR` | 한국어（韓語） | 786 精確 + 70 正規表示式 | 維護中 |
+| `es-ES` | Español（西班牙語） | 786 精確 + 70 正規表示式 | 維護中 |
+| `fr-FR` | Français（法語） | 786 精確 + 70 正規表示式 | 維護中 |
+| `de-DE` | Deutsch（德語） | 786 精確 + 70 正規表示式 | 維護中 |
 
-歡迎提交 PR 新增更多語言（如 `es-ES`、`fr-FR`、`de-DE` 等），詳見 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+歡迎提交 PR 新增更多語言（如 `pt-BR`、`ru-RU`、`it-IT` 等），詳見 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
 ## 快速開始
 

@@ -1,6 +1,6 @@
 {
   "name": "antigravity-app-i18n",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Non-invasive, upgrade-safe community localization & language pack for Antigravity 2.0 Desktop",
   "type": "module",
   "private": false,
@@ -50,6 +50,9 @@
     "zh-tw",
     "ja-jp",
     "ko-kr",
+    "es-es",
+    "fr-fr",
+    "de-de",
     "electron"
   ],
   "license": "MIT"

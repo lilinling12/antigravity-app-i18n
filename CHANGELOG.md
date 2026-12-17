@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-17
+
+### Added
+- **Full Spanish (`es-ES`), French (`fr-FR`), and German (`de-DE`) language packs** (786 exact entries + 70 regex rules each, 100% key-aligned across all 7 languages).
+- **8-language localized in-app switcher & Toast UI** (`en / zh-CN / zh-TW / ja-JP / ko-KR / es-ES / fr-FR / de-DE`) with automatic macOS (`Option`) / Windows & Linux (`Alt`) modifier labels.
+- **GEO-optimized FAQ sections** across all 5 README files and expanded contributor governance (`CODEOWNERS`, new-language Issue form).
+
 ## [0.2.0] - 2026-12-17
 
 ### Added

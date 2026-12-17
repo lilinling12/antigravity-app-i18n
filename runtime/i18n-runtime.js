@@ -17,6 +17,9 @@
     'zh-TW': '繁體中文 (zh-TW)',
     'ja-JP': '日本語 (ja-JP)',
     'ko-KR': '한국어 (ko-KR)',
+    'es-ES': 'Español (es-ES)',
+    'fr-FR': 'Français (fr-FR)',
+    'de-DE': 'Deutsch (de-DE)',
   };
   const PICKER_UI = {
     en: {
@@ -43,6 +46,21 @@
       title: '언어 전환',
       hint: '{mod}+Shift+K 언어 전환 · {mod}+Shift+L 원문 전환 · Esc 닫기',
       switched: '언어 변경됨: {label}',
+    },
+    'es-ES': {
+      title: 'Cambiar idioma',
+      hint: '{mod}+Shift+K Idioma · {mod}+Shift+L Original · Esc Cerrar',
+      switched: 'Idioma: {label}',
+    },
+    'fr-FR': {
+      title: 'Changer de langue',
+      hint: '{mod}+Shift+K Langue · {mod}+Shift+L Original · Échap Fermer',
+      switched: 'Langue : {label}',
+    },
+    'de-DE': {
+      title: 'Sprache wechseln',
+      hint: '{mod}+Shift+K Sprache · {mod}+Shift+L Original · Esc Schließen',
+      switched: 'Sprache: {label}',
     },
   };
 

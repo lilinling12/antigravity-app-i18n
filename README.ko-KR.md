@@ -41,8 +41,11 @@ Antigravity 2.0 데스크톱은 Electron 애플리케이션으로, 자동 업데
 | `zh-TW` | 繁體中文 (중국어 번체) | 786개 항목 + 70개 정규식 | 활성 |
 | `ja-JP` | 日本語 (일본어) | 786개 항목 + 70개 정규식 | 활성 |
 | `ko-KR` | 한국어 | 786개 항목 + 70개 정규식 | 활성 |
+| `es-ES` | Español (스페인어) | 786개 항목 + 70개 정규식 | 활성 |
+| `fr-FR` | Français (프랑스어) | 786개 항목 + 70개 정규식 | 활성 |
+| `de-DE` | Deutsch (독일어) | 786개 항목 + 70개 정규식 | 활성 |
 
-다른 언어(`es-ES`, `fr-FR`, `de-DE` 등) 추가 PR도 환영합니다. 자세한 내용은 [CONTRIBUTING.md](./CONTRIBUTING.md)를 참고하세요.
+다른 언어(`pt-BR`, `ru-RU`, `it-IT` 등) 추가 PR도 환영합니다. 자세한 내용은 [CONTRIBUTING.md](./CONTRIBUTING.md)를 참고하세요.
 
 ## 빠른 시작
 

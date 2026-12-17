@@ -1,0 +1,282 @@
+[
+  {
+    "pattern": "^(\\d+) files? changed$",
+    "replace": "$1 fichier(s) modifié(s)"
+  },
+  {
+    "pattern": "^(\\d+) background tasks? running$",
+    "replace": "$1 tâche(s) en arrière-plan"
+  },
+  {
+    "pattern": "^(\\d+) subagents? active$",
+    "replace": "$1 sous-agent(s) actif(s)"
+  },
+  {
+    "pattern": "^(\\d+) active conversations?$",
+    "replace": "$1 conversation(s) active(s)"
+  },
+  {
+    "pattern": "^Updated (\\d+) minutes? ago$",
+    "replace": "Mis à jour il y a $1 min"
+  },
+  {
+    "pattern": "^Updated (\\d+) hours? ago$",
+    "replace": "Mis à jour il y a $1 h"
+  },
+  {
+    "pattern": "^(\\d+)% left$",
+    "replace": "$1 % restants"
+  },
+  {
+    "pattern": "^Resets in (\\d+)d (\\d+)h$",
+    "replace": "Réinitialisation dans $1 j $2 h"
+  },
+  {
+    "pattern": "^Resets in (\\d+)h (\\d+)m$",
+    "replace": "Réinitialisation dans $1 h $2 min"
+  },
+  {
+    "pattern": "^See (\\d+) more$",
+    "replace": "Voir $1 de plus"
+  },
+  {
+    "pattern": "^See (\\d+) more skills and rules$",
+    "replace": "Voir $1 compétences et règles de plus"
+  },
+  {
+    "pattern": "^See more in (.+)$",
+    "replace": "Voir plus dans $1"
+  },
+  {
+    "pattern": "^Show (\\d+) breakdowns?$",
+    "replace": "Afficher $1 détail(s)"
+  },
+  {
+    "pattern": "^Version (.+)$",
+    "replace": "Version $1"
+  },
+  {
+    "pattern": "^Your plan: (.+)$",
+    "replace": "Votre forfait : $1"
+  },
+  {
+    "pattern": "^Install (.+)$",
+    "replace": "Installer $1"
+  },
+  {
+    "pattern": "^Details for (.+)$",
+    "replace": "Détails de $1"
+  },
+  {
+    "pattern": "^More actions for (.+)$",
+    "replace": "Plus d'actions pour $1"
+  },
+  {
+    "pattern": "^Plugin: (.+)$",
+    "replace": "Extension : $1"
+  },
+  {
+    "pattern": "^Fix with Agent: (.+)$",
+    "replace": "Corriger avec l'agent : $1"
+  },
+  {
+    "pattern": "^Add shortcut for (.+)$",
+    "replace": "Ajouter un raccourci pour $1"
+  },
+  {
+    "pattern": "^Remove shortcut (.+) for (.+)$",
+    "replace": "Supprimer le raccourci $1 pour $2"
+  },
+  {
+    "pattern": "^Shortcut (.+) for (.+)$",
+    "replace": "Raccourci $1 pour $2"
+  },
+  {
+    "pattern": "^Good to see you, (.+)\\. What's next\\?$",
+    "replace": "Ravi de vous revoir, $1. Quelle est la suite ?"
+  },
+  {
+    "pattern": "^Welcome back, (.+)\\. Where should we pick up\\?$",
+    "replace": "Bon retour, $1. Où reprenons-nous ?"
+  },
+  {
+    "pattern": "^Hey (.+), what should we build today\\?$",
+    "replace": "Bonjour $1, que construisons-nous aujourd'hui ?"
+  },
+  {
+    "pattern": "^Select model, current: (.+)$",
+    "replace": "Sélectionner un modèle, actuel : $1"
+  },
+  {
+    "pattern": "^Select project, current: (.+)$",
+    "replace": "Sélectionner un projet, actuel : $1"
+  },
+  {
+    "pattern": "^Where the agent runs, current: (.+)$",
+    "replace": "Lieu d'exécution de l'agent, actuel : $1"
+  },
+  {
+    "pattern": "^Agent permissions preset selector, current: (.+)$",
+    "replace": "Profil d'autorisations de l'agent, actuel : $1"
+  },
+  {
+    "pattern": "^Send feedback as (.+)$",
+    "replace": "Envoyer un avis en tant que $1"
+  },
+  {
+    "pattern": "^Rules: ([\\d,]+) tokens$",
+    "replace": "Règles : $1 jetons"
+  },
+  {
+    "pattern": "^Skills: ([\\d,]+) tokens$",
+    "replace": "Compétences : $1 jetons"
+  },
+  {
+    "pattern": "^Mcp Tools: ([\\d,]+) tokens$",
+    "replace": "Outils MCP : $1 jetons"
+  },
+  {
+    "pattern": "^You have used some of your 5-hour limit, it will fully refresh in (\\d+) hours?, (\\d+) minutes?\\.$",
+    "replace": "Vous avez utilisé une partie de votre limite de 5 heures ; réinitialisation complète dans $1 h $2 min."
+  },
+  {
+    "pattern": "^You have used some of your weekly limit, it will fully refresh in (\\d+) days?, (\\d+) hours?\\.$",
+    "replace": "Vous avez utilisé une partie de votre limite hebdomadaire ; réinitialisation complète dans $1 j $2 h."
+  },
+  {
+    "pattern": "^Select Environment \\((.+)\\)$",
+    "replace": "Sélectionner l'environnement ($1)"
+  },
+  {
+    "pattern": "^Add ([A-Z][A-Za-z0-9._-]+)$",
+    "replace": "Ajouter $1"
+  },
+  {
+    "pattern": "^Work locally on (.+)$",
+    "replace": "Travailler en local sur $1"
+  },
+  {
+    "pattern": "^Worktree from (.+)$",
+    "replace": "Worktree depuis $1"
+  },
+  {
+    "pattern": "^(\\d+) cookies?$",
+    "replace": "$1 cookie(s)"
+  },
+  {
+    "pattern": "^(\\d+) results?$",
+    "replace": "$1 résultat(s)"
+  },
+  {
+    "pattern": "^(\\d+) tools?$",
+    "replace": "$1 outil(s)"
+  },
+  {
+    "pattern": "^(\\d+)m ago$",
+    "replace": "il y a $1 min"
+  },
+  {
+    "pattern": "^(\\d+)h ago$",
+    "replace": "il y a $1 h"
+  },
+  {
+    "pattern": "^(\\d+)d ago$",
+    "replace": "il y a $1 j"
+  },
+  {
+    "pattern": "^Worked for (.+)$",
+    "replace": "Exécuté pendant $1"
+  },
+  {
+    "pattern": "^Turn (\\d+) of (\\d+)$",
+    "replace": "Tour $1 sur $2"
+  },
+  {
+    "pattern": "^Fold lines (\\d+-\\d+)$",
+    "replace": "Replier les lignes $1"
+  },
+  {
+    "pattern": "^Delete cookies for (.+)$",
+    "replace": "Supprimer les cookies de $1"
+  },
+  {
+    "pattern": "^Load older messages, showing (\\d+) of (\\d+)$",
+    "replace": "Charger les messages précédents ($1 sur $2)"
+  },
+  {
+    "pattern": "^([A-Za-z]+), voice (\\d+) of (\\d+)$",
+    "replace": "$1 (voix $2 sur $3)"
+  },
+  {
+    "pattern": "^Voice speed, (.+)$",
+    "replace": "Vitesse vocale : $1"
+  },
+  {
+    "pattern": "^Voice mode, (.+)$",
+    "replace": "Mode vocal : $1"
+  },
+  {
+    "pattern": "^Started voice chat · (.+)$",
+    "replace": "Chat vocal démarré · $1"
+  },
+  {
+    "pattern": "^Updated (\\d{1,2}:\\d{2})$",
+    "replace": "Mis à jour à $1"
+  },
+  {
+    "pattern": "^Conversation: (.+)$",
+    "replace": "Conversation : $1"
+  },
+  {
+    "pattern": "^Thinking for (.+)$",
+    "replace": "Réflexion pendant $1"
+  },
+  {
+    "pattern": "^\\+(\\d+) more lines$",
+    "replace": "+$1 lignes supplémentaires"
+  },
+  {
+    "pattern": "^Preparing tool calls \\((\\d+)\\)$",
+    "replace": "Préparation des appels d'outils ($1)"
+  },
+  {
+    "pattern": "^Line (\\d+) → (\\d+)$",
+    "replace": "Ligne $1 → $2"
+  },
+  {
+    "pattern": "^Editing (.+)$",
+    "replace": "Modification de $1"
+  },
+  {
+    "pattern": "^Reading (.+)$",
+    "replace": "Lecture de $1"
+  },
+  {
+    "pattern": "^(\\d+) pinned conversations?$",
+    "replace": "$1 conversation(s) épinglée(s)"
+  },
+  {
+    "pattern": "^(\\d+)/(\\d+) steps$",
+    "replace": "$1/$2 étapes"
+  },
+  {
+    "pattern": "^(\\d+)/(\\d+) steps\\. Show plan$",
+    "replace": "$1/$2 étapes · Voir le plan"
+  },
+  {
+    "pattern": "^Model unavailable, retrying in (\\d+s) \\(attempt (\\d+)/(\\d+)\\)$",
+    "replace": "Modèle indisponible, nouvelle tentative dans $1 (essai $2/$3)"
+  },
+  {
+    "pattern": "^Models within this group: (.+)$",
+    "replace": "Modèles de ce groupe : $1"
+  },
+  {
+    "pattern": "^No more older messages, showing (\\d+) of (\\d+)$",
+    "replace": "Plus aucun message précédent ($1 sur $2)"
+  },
+  {
+    "pattern": "^Project: (.+)$",
+    "replace": "Projet : $1"
+  }
+]
