@@ -325,6 +325,7 @@ async function main() {
   console.log(`[launcher] 本地调试端口: 127.0.0.1:${port}`);
 
   const child = spawn(appPath, [`--remote-debugging-port=${port}`], {
+    cwd: path.dirname(appPath),
     stdio: 'ignore',
     detached: false,
   });
