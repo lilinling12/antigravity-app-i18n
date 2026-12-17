@@ -112,5 +112,9 @@
   "Conversation Archived": "對話已封存",
   "Conversation Archived: View archived in the sidebar (Customize Sidebar)": "對話已封存：可於側邊欄檢視已封存對話（自訂側邊欄）",
   "Explored file, ran commands": "已檢視檔案並執行指令",
-  "Switch to RTL text direction": "切換為由右至左文字方向"
+  "Switch to RTL text direction": "切換為由右至左文字方向",
+  "Loading older messages…": "正在載入較早訊息…",
+  "No more older messages": "沒有更多歷史訊息了",
+  "Opens the New Conversation screen for this project": "開啟此專案的新增對話畫面",
+  "Unpin This Conversation": "取消釘選目前對話"
 }

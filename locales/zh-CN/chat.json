@@ -112,5 +112,9 @@
   "Conversation Archived": "对话已归档",
   "Conversation Archived: View archived in the sidebar (Customize Sidebar)": "对话已归档：可在侧边栏查看已归档对话（自定义侧边栏）",
   "Explored file, ran commands": "已查看文件并执行命令",
-  "Switch to RTL text direction": "切换为从右到左文本方向"
+  "Switch to RTL text direction": "切换为从右到左文本方向",
+  "Loading older messages…": "正在加载更早消息…",
+  "No more older messages": "没有更多历史消息了",
+  "Opens the New Conversation screen for this project": "打开此项目的新建对话界面",
+  "Unpin This Conversation": "取消置顶当前对话"
 }

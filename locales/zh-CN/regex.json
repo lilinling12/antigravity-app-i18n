@@ -270,5 +270,13 @@
   {
     "pattern": "^Models within this group: (.+)$",
     "replace": "该分组包含模型：$1"
+  },
+  {
+    "pattern": "^No more older messages, showing (\\d+) of (\\d+)$",
+    "replace": "没有更多历史消息了（已显示 $1 / $2）"
+  },
+  {
+    "pattern": "^Project: (.+)$",
+    "replace": "项目：$1"
   }
 ]
