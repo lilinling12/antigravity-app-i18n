@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  classifyAriaLabelZone,
   compileRegexRules,
   escapeHtml,
   filterLocaleCodes,
@@ -9,14 +10,19 @@ import {
   translateText,
 } from '../runtime/core.mjs';
 
-test('looksLikeNonUiText 跳过 URL、文件路径、纯数字与超长文本', () => {
+test('looksLikeNonUiText 跳过 URL、文件路径、文件名、纯数字与超长文本', () => {
   assert.equal(looksLikeNonUiText(''), true);
   assert.equal(looksLikeNonUiText('12345'), true);
   assert.equal(looksLikeNonUiText('https://github.com/lilinling12'), true);
   assert.equal(looksLikeNonUiText('C:\\Users\\admin\\file.txt'), true);
   assert.equal(looksLikeNonUiText('/usr/local/bin/node'), true);
+  assert.equal(looksLikeNonUiText('i18n-runtime.js'), true);
+  assert.equal(looksLikeNonUiText('README.md'), true);
+  assert.equal(looksLikeNonUiText('.gitignore'), true);
+  assert.equal(looksLikeNonUiText('runtime/core.js'), true);
   assert.equal(looksLikeNonUiText('a'.repeat(121)), true);
   assert.equal(looksLikeNonUiText('New Conversation'), false);
+  assert.equal(looksLikeNonUiText('2/5 steps'), false);
 });
 
 test('translateText 支持精确匹配并保留前后空白', () => {
@@ -88,4 +94,28 @@ test('isMonospaceFontFamily 准确识别代码查看器与终端的等宽字体'
   assert.equal(isMonospaceFontFamily('"Roboto Mono", Courier'), true);
   assert.equal(isMonospaceFontFamily('"Google Sans", Inter, system-ui, sans-serif'), false);
   assert.equal(isMonospaceFontFamily(''), false);
+});
+
+test('classifyAriaLabelZone 准确识别对话名、项目名与文件内容保护区', () => {
+  assert.equal(classifyAriaLabelZone('Conversation: Settings'), 'user-data-strict');
+  assert.equal(classifyAriaLabelZone('Project: Proxy'), 'user-data-strict');
+  assert.equal(classifyAriaLabelZone('Select project, current: Terminal'), 'user-data-strict');
+  assert.equal(classifyAriaLabelZone('Edit title'), 'user-data-strict');
+  assert.equal(classifyAriaLabelZone('Edits the conversation title'), 'user-data-strict');
+  assert.equal(classifyAriaLabelZone('Edit project name'), 'user-data-strict');
+  assert.equal(classifyAriaLabelZone('File path breadcrumbs'), 'user-data-strict');
+  assert.equal(classifyAriaLabelZone('Work locally on antigravity-app-i18n'), 'user-data-strict');
+  assert.equal(classifyAriaLabelZone('Worktree from main'), 'user-data-strict');
+
+  assert.equal(classifyAriaLabelZone('File Viewer'), 'file-content-root');
+  assert.equal(classifyAriaLabelZone('Review Changes'), 'file-content-root');
+  assert.equal(classifyAriaLabelZone('Code Preview'), 'file-content-root');
+  assert.equal(classifyAriaLabelZone('File Viewer header'), 'file-content-header');
+  assert.equal(classifyAriaLabelZone('Review header'), 'file-content-header');
+  assert.equal(classifyAriaLabelZone('File Explorer'), 'file-explorer-root');
+
+  assert.equal(classifyAriaLabelZone('Settings'), null);
+  assert.equal(classifyAriaLabelZone('Copy Content'), null);
+  assert.equal(classifyAriaLabelZone(''), null);
+  assert.equal(classifyAriaLabelZone(null), null);
 });

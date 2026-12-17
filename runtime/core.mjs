@@ -13,4 +13,5 @@ export const {
   filterLocaleCodes,
   escapeHtml,
   isMonospaceFontFamily,
+  classifyAriaLabelZone,
 } = core;

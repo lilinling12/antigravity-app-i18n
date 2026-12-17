@@ -22,6 +22,7 @@
     'SVG',
     'MATH',
     'CANVAS',
+    'IFRAME',
   ]);
   const IGNORE_SELECTORS = [
     '[data-i18n-ignore]',
@@ -29,19 +30,52 @@
     '[role="textbox"]',
     '.xterm',
     '.monaco-editor',
+    '.monaco-diff-editor',
     '.ProseMirror',
     '.cm-editor',
     '.cm-content',
     '.shiki',
+    '.hljs',
+    '.prism-code',
     '[data-line]',
     '[data-line-number]',
+    '[data-code-line]',
     '[class*="code-block"]',
     '[class*="codeBlock"]',
     '[class*="file-viewer"]',
     '[class*="fileViewer"]',
+    '[class*="file-content"]',
+    '[class*="fileContent"]',
     '[class*="diff-line"]',
     '[class*="diffLine"]',
+    '[class*="diff-viewer"]',
+    '[class*="diffViewer"]',
+    '[class*="diff-editor"]',
+    '[class*="diffEditor"]',
+    '[class*="markdown-body"]',
+    '[class*="markdownBody"]',
+    '[class*="artifact-content"]',
+    '[class*="artifactContent"]',
   ];
+  const USER_DATA_TEXT_SELECTOR = [
+    '[class*="conversation-title"]',
+    '[class*="conversationTitle"]',
+    '[class*="conversation-name"]',
+    '[class*="conversationName"]',
+    '[class*="project-name"]',
+    '[class*="projectName"]',
+    '[class*="project-title"]',
+    '[class*="projectTitle"]',
+    '[class*="workspace-name"]',
+    '[class*="workspaceName"]',
+    '[class*="file-name"]',
+    '[class*="fileName"]',
+    '[class*="file-path"]',
+    '[class*="filePath"]',
+    '[class*="markdown"]',
+    '[class*="prose"]',
+    '[data-message-content]',
+  ].join(',');
 
   const state = window.__ANTIGRAVITY_I18N_STATE__ || {
     enabled: true,
@@ -105,6 +139,47 @@
     return result;
   }
 
+  function getOriginalAttr(el, attr) {
+    const store = state.originalAttrMap.get(el);
+    if (store && store.has(attr)) {
+      return store.get(attr);
+    }
+    return el.getAttribute ? el.getAttribute(attr) : null;
+  }
+
+  /**
+   * 判定元素是否处于用户数据区域（对话名称、项目名称、文件内容、文件路径、消息正文）。
+   * 此类区域的文本节点与 title 提示绝不翻译，仅允许独立工具栏按钮的 aria-label 翻译。
+   */
+  function isProtectedUserContent(el) {
+    if (!el || el.nodeType !== Node.ELEMENT_NODE) return false;
+    if (el.closest && el.closest(USER_DATA_TEXT_SELECTOR)) return true;
+
+    const core = getCore();
+    let insideFileHeader = false;
+    let insideTreeItem = false;
+    let cur = el;
+
+    while (cur && cur.nodeType === Node.ELEMENT_NODE && cur !== document.body) {
+      const zone = core.classifyAriaLabelZone(getOriginalAttr(cur, 'aria-label'));
+      if (zone === 'user-data-strict') return true;
+      if (zone === 'file-content-header') {
+        insideFileHeader = true;
+      } else if (zone === 'file-content-root') {
+        return !insideFileHeader;
+      } else if (zone === 'file-explorer-root') {
+        if (insideTreeItem) return true;
+      }
+
+      const role = cur.getAttribute ? cur.getAttribute('role') : null;
+      if (role === 'treeitem' || role === 'tree' || role === 'listitem') {
+        insideTreeItem = true;
+      }
+      cur = cur.parentElement;
+    }
+    return false;
+  }
+
   function isIgnoredElement(el) {
     if (!el || el.nodeType !== Node.ELEMENT_NODE) return false;
     if (SKIP_TAGS.has(el.tagName)) return true;
@@ -126,6 +201,14 @@
   function processTextNode(node) {
     const parent = node.parentElement;
     if (!parent || isIgnoredElement(parent)) return;
+
+    if (isProtectedUserContent(parent)) {
+      if (state.originalTextMap.has(node)) {
+        const original = state.originalTextMap.get(node);
+        if (node.nodeValue !== original) node.nodeValue = original;
+      }
+      return;
+    }
 
     const currentValue = node.nodeValue ?? '';
     if (!state.originalTextMap.has(node)) {
@@ -150,9 +233,11 @@
   function processElementAttrs(el) {
     if (isIgnoredElement(el)) return;
 
+    const protectedUserArea = isProtectedUserContent(el);
     let attrStore = state.originalAttrMap.get(el);
     for (const attr of TRANSLATABLE_ATTRS) {
       if (!el.hasAttribute(attr)) continue;
+      if (attr === 'title' && protectedUserArea) continue;
       const currentVal = el.getAttribute(attr) ?? '';
       if (!attrStore) {
         attrStore = new Map();
