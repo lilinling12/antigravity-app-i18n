@@ -39,5 +39,12 @@
   "Customize": "自定义",
   "Commands": "命令",
   "Configure default behaviors, skills, and MCP servers.": "配置默认行为、技能与 MCP 服务。",
-  "Filter skills and rules: All": "筛选技能与规则：全部"
+  "Filter skills and rules: All": "筛选技能与规则：全部",
+  "APIs, services, and tools to build, test, secure, and run your apps.": "用于构建、测试、加固和运行应用的 API、服务与工具。",
+  "Build on Google's developer platforms, including Android, Chrome, Gemini, and Google Cloud.": "基于 Google 开发者平台构建应用，包括 Android、Chrome、Gemini 与 Google Cloud。",
+  "Deploy and host your apps, sites, and their backends.": "部署并托管你的应用、网站与后端服务。",
+  "Design, creative, and media tools.": "设计、创意与媒体工具。",
+  "Agent skills, databases, and interactive viewers for scientific research.": "面向科学研究的智能体技能、数据库与交互式查看器。",
+  "Payments, CRM, accounting, data, identity, customer support, marketing, and workflow automation.": "支付、CRM、财务、数据、身份认证、客服、营销与工作流自动化。",
+  "Plan work, track issues, sign documents, and manage your notes and files.": "规划工作、追踪问题、签署文档以及管理你的笔记与文件。"
 }

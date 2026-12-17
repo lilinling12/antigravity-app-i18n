@@ -79,5 +79,7 @@
   "Connect to SSH Host…": "連線至 SSH 主機…",
   "Search Hosts…": "搜尋主機…",
   "Loading Hosts…": "正在載入主機…",
-  "Windows Subsystem for Linux": "適用於 Linux 的 Windows 子系統 (WSL)"
+  "Windows Subsystem for Linux": "適用於 Linux 的 Windows 子系統 (WSL)",
+  "Create a project on a machine you reach over SSH. It opens in that host's own window.": "在透過 SSH 連線的遠端主機上建立專案，並將於該主機的獨立視窗中開啟。",
+  "Run the app against a Linux environment. Connecting relaunches the app into the selected WSL distro.": "在 Linux 環境中執行應用程式，連線後將於所選 WSL 發行版中重新啟動。"
 }

@@ -142,5 +142,21 @@
   {
     "pattern": "^You have used some of your weekly limit, it will fully refresh in (\\d+) days?, (\\d+) hours?\\.$",
     "replace": "你已使用部分每周额度，将在 $1 天 $2 小时后完全刷新。"
+  },
+  {
+    "pattern": "^Select Environment \\((.+)\\)$",
+    "replace": "选择运行环境 ($1)"
+  },
+  {
+    "pattern": "^Add ([A-Z][A-Za-z0-9._-]+)$",
+    "replace": "添加 $1"
+  },
+  {
+    "pattern": "^Work locally on (.+)$",
+    "replace": "在本地目录 $1 中工作"
+  },
+  {
+    "pattern": "^Worktree from (.+)$",
+    "replace": "基于 $1 创建工作树"
   }
 ]

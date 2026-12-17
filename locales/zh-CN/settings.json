@@ -199,5 +199,7 @@
   "Keyboard shortcuts for quick navigation and control.": "用于快速导航与操作的键盘快捷键。",
   "Search shortcuts": "搜索快捷键",
   "Search shortcuts...": "搜索快捷键...",
-  "From settings": "来自设置"
+  "From settings": "来自设置",
+  "your Google AI Studio key": "你的 Google AI Studio 密钥",
+  "to use Gemini models at API pricing for chats on this computer.": "以 API 计费方式在本机对话中使用 Gemini 模型。"
 }
