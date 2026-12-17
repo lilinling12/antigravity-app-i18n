@@ -37,11 +37,13 @@ export function validateLocales(localesDir = LOCALES_DIR) {
   }
 
   const localeKeySets = new Map();
+  const localeRegexPatterns = new Map();
 
   for (const locale of localeNames) {
     const dir = path.join(localesDir, locale);
     const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
     const seenKeys = new Map();
+    const regexPatterns = [];
     let exactTotal = 0;
     let regexTotal = 0;
 
@@ -79,6 +81,7 @@ export function validateLocales(localesDir = LOCALES_DIR) {
           } catch (err) {
             errors.push(`${locale}/${file}[${idx}] 正则语法错误: ${err.message}`);
           }
+          regexPatterns.push(rule.pattern);
           regexTotal += 1;
         });
       } else {
@@ -106,6 +109,7 @@ export function validateLocales(localesDir = LOCALES_DIR) {
     }
 
     localeKeySets.set(locale, new Set(seenKeys.keys()));
+    localeRegexPatterns.set(locale, regexPatterns);
     summary.push({ locale, exactTotal, regexTotal });
   }
 
@@ -114,6 +118,7 @@ export function validateLocales(localesDir = LOCALES_DIR) {
     errors,
     summary,
     localeKeySets,
+    localeRegexPatterns,
   };
 }
 

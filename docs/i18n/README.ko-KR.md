@@ -28,7 +28,7 @@ Antigravity 2.0 데스크톱은 Electron 애플리케이션으로, 자동 업데
 - **업데이트 후에도 유지·설치 파일 무변경**: `app.asar`나 서명된 바이너리를 수정하지 않아 앱이 업데이트되어도 그대로 유지됩니다.
 - **외부 의존성 제로**: 순수 Node.js(`>= 18`)만 사용하므로 `npm install` 없이 바로 실행할 수 있습니다.
 - **오역 방지 격리**: `<pre>`, `<code>`, `<textarea>`, `[contenteditable]`, 터미널(`.xterm`), 코드 편집기, URL 및 긴 문단을 자동으로 제외해 코드와 AI 응답을 보호합니다.
-- **앱 내 실시간 언어 전환**: `Alt + Shift + K`(macOS: `Option + Shift + K`)로 언어 선택 창을 열어 재시작 없이 `English / 简体中文 / 繁體中文 / 日本語 / 한국어`를 즉시 전환하고 자동 저장합니다.
+- **앱 내 실시간 언어 전환 (명령 팔레트)**: `Alt + Shift + K`(macOS: `Option + Shift + K`)로 검색 및 키보드 탐색(`↑↓` / `Enter` / `Esc`)을 지원하는 언어 선택 창을 열어 재시작 없이 8개 언어를 즉시 전환하고 자동 저장합니다.
 - **원문 즉시 전환**: `Alt + Shift + L`(macOS: `Option + Shift + L`)로 언제든 영어 원문과 번역본을 전환할 수 있습니다.
 - **사전 핫 리로드**: `locales/` 아래 JSON 파일을 수정하면 앱을 재시작하지 않고도 즉시 반영됩니다.
 - **기여 친화적 구조**: UI 영역별 모듈화 사전, 자동 검증기, 미번역 키 수집기 및 다중 OS CI를 제공합니다.
@@ -166,14 +166,21 @@ npm run install:shortcut -- --locale ko-KR
 
 ```text
 antigravity-app-i18n/
-├── locales/                      # 모듈별로 분할된 번역 사전
+├── docs/
+│   └── i18n/                     # 다국어 README (zh-CN/zh-TW/ja-JP/ko-KR/es-ES/fr-FR/de-DE)
+├── locales/                      # 모듈별 번역 사전 (7개 언어 100% 동기화)
 │   ├── zh-CN/
 │   ├── zh-TW/
 │   ├── ja-JP/
-│   └── ko-KR/
+│   ├── ko-KR/
+│   ├── es-ES/
+│   ├── fr-FR/
+│   └── de-DE/
 ├── runtime/
-│   ├── core.mjs                  # 순수 함수 번역 및 필터링 코어
-│   └── i18n-runtime.js           # DOM 감시, 언어 선택기 및 단축키 런타임
+│   ├── core.js                   # 브라우저·Node 공유 순수 함수 코어 (단일 진실 공급원)
+│   ├── core.mjs                  # 단위 테스트용 Node ESM 브리지
+│   ├── picker-ui.js              # Command-Palette Shadow DOM 언어 선택기 및 Toast
+│   └── i18n-runtime.js           # DOM 감시 및 단축키 런타임
 ├── launcher/
 │   ├── index.mjs                 # 크로스 플랫폼 런처 및 로컬 CDP 주입기
 │   ├── resolve-app.mjs           # 실행 파일 및 macOS .app 자동 해석기
@@ -186,7 +193,7 @@ antigravity-app-i18n/
 │   └── merge-missing.mjs         # 미번역 키 필터링 추출 도구
 ├── test/                         # 무의존성 단위 테스트 (node:test)
 ├── llms.txt                      # AI 에이전트 / CLI용 표준 매뉴얼
-└── .github/                      # 3OS CI 매트릭스, 자동 릴리스, Issue/PR 템플릿
+└── .github/                      # 3OS CI 매트릭스, 자동 릴리스, Dependabot 및 템플릿
 ```
 
 ## 보안 및 개인정보 보호

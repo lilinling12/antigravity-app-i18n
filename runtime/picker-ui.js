@@ -97,13 +97,12 @@
   let pickerHost = null;
   let toastTimer = null;
 
+  function getCore() {
+    return window.__ANTIGRAVITY_I18N_CORE__;
+  }
+
   function escapeHtml(str) {
-    return String(str ?? '')
-      .replaceAll('&', '&amp;')
-      .replaceAll('<', '&lt;')
-      .replaceAll('>', '&gt;')
-      .replaceAll('"', '&quot;')
-      .replaceAll("'", '&#39;');
+    return getCore().escapeHtml(str);
   }
 
   function getLocaleDisplayName(code) {
@@ -461,17 +460,7 @@
     }
 
     inputEl.addEventListener('input', () => {
-      const q = inputEl.value.trim().toLowerCase();
-      filteredCodes = !q
-        ? [...allCodes]
-        : allCodes.filter((code) => {
-            const meta = LOCALE_META[code] || { native: code, english: '' };
-            return (
-              code.toLowerCase().includes(q) ||
-              meta.native.toLowerCase().includes(q) ||
-              meta.english.toLowerCase().includes(q)
-            );
-          });
+      filteredCodes = getCore().filterLocaleCodes(allCodes, inputEl.value, LOCALE_META);
       focusedIndex = 0;
       renderList();
     });

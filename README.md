@@ -182,7 +182,8 @@ antigravity-app-i18n/
 │   ├── fr-FR/
 │   └── de-DE/
 ├── runtime/
-│   ├── core.mjs                  # Pure translation, filtering & locale search engine (unit-tested)
+│   ├── core.js                   # Shared pure core (browser + Node, single source of truth)
+│   ├── core.mjs                  # Node ESM bridge for unit tests
 │   ├── picker-ui.js              # Command-Palette Shadow DOM language switcher & toast UI
 │   └── i18n-runtime.js           # DOM MutationObserver translator & hotkey runtime
 ├── launcher/

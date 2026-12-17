@@ -28,7 +28,7 @@ Antigravity 2.0 桌面端是 Electron 应用，每次自动更新都会覆盖安
 - **升级不会掉、零文件改动**：不修改 `app.asar` 与任何签名文件，应用升级后依然生效。
 - **零第三方依赖**：基于原生 Node.js（`>= 18`），无需 `npm install` 即可直接运行。
 - **严防误翻**：自动跳过 `<pre>`、`<code>`、`<textarea>`、`[contenteditable]`、终端（`.xterm`）、代码编辑器、URL 与长段落，避免污染代码与 AI 对话内容。
-- **应用内实时切换语言**：随时按 `Alt + Shift + K`（macOS 为 `Option + Shift + K`）呼出语言切换面板，无需重启即可在 `English / 简体中文 / 繁體中文 / 日本語 / 한국어` 间瞬切并自动记住选择。
+- **应用内实时切换语言（命令面板）**：随时按 `Alt + Shift + K`（macOS 为 `Option + Shift + K`）呼出带搜索框和键盘导航（`↑↓` / `Enter` / `Esc`）的语言切换面板，无需重启即可在 8 种语言间瞬切并自动记住选择。
 - **一键切换原文**：运行期间随时按 `Alt + Shift + L`（Windows/Linux）或 `Option + Shift + L`（macOS）在“译文 / 英文原文”之间实时切换。
 - **词典热重载**：修改 `locales/` 下任意 JSON 文件，无需重启软件即可实时生效。
 - **便于社区协作**：按功能模块拆分词典，配套自动化校验、未命中词条采集与 CI 检查。
@@ -171,19 +171,34 @@ npm run install:shortcut -- --locale zh-TW
 
 ```text
 antigravity-app-i18n/
-├── locales/                      # 按模块拆分的语言包词典
+├── docs/
+│   └── i18n/                     # 多语言 README（zh-CN/zh-TW/ja-JP/ko-KR/es-ES/fr-FR/de-DE）
+├── locales/                      # 按模块拆分的语言包词典（7 套语言 100% 键对齐）
 │   ├── zh-CN/
-│   └── zh-TW/
+│   ├── zh-TW/
+│   ├── ja-JP/
+│   ├── ko-KR/
+│   ├── es-ES/
+│   ├── fr-FR/
+│   └── de-DE/
 ├── runtime/
-│   ├── core.mjs                  # 纯函数翻译与过滤核心（含单元测试）
+│   ├── core.js                   # 浏览器与 Node 共享纯函数核心（单一数据源）
+│   ├── core.mjs                  # Node ESM 单元测试桥接模块
+│   ├── picker-ui.js              # Command-Palette Shadow DOM 语言切换器与 Toast
 │   └── i18n-runtime.js           # 渲染进程 DOM 监听与快捷键运行时
 ├── launcher/
-│   └── index.mjs                 # 跨平台启动器与本地 CDP 注入器
+│   ├── index.mjs                 # 跨平台启动器与本地 CDP 注入器
+│   ├── resolve-app.mjs           # 跨平台可执行文件与 macOS .app 解析器
+│   └── silent-win.vbs            # Windows 无黑框静默启动包装器
 ├── scripts/
-│   ├── validate-locales.mjs      # JSON、重复 key、正则与占位符校验
+│   ├── install-shortcut.mjs      # 跨平台桌面快捷方式一键安装器
+│   ├── validate-locales.mjs      # JSON、重复 key、正则与捕获组校验
+│   ├── lint.mjs                  # 零依赖语法与格式检查
+│   ├── test.mjs                  # 跨平台单元测试运行器
 │   └── merge-missing.mjs         # 未命中词条筛选导出工具
 ├── test/                         # 零依赖单元测试（node:test）
-└── .github/                      # CI 工作流、Issue 与 PR 模板
+├── llms.txt                      # 供 AI Agent / CLI 读取的标准操作手册
+└── .github/                      # 三端 CI 矩阵、自动发布流、Dependabot 与模板
 ```
 
 ## 安全与隐私说明

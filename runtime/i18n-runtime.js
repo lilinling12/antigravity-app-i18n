@@ -8,7 +8,6 @@
  * - 弹窗与 Toast 渲染委托给独立模块 runtime/picker-ui.js
  */
 (function initAntigravityI18n() {
-  const MAX_TEXT_LENGTH = 120;
   const STORAGE_KEY = '__antigravity_i18n_locale__';
   const TRANSLATABLE_ATTRS = ['placeholder', 'title', 'aria-label'];
   const SKIP_TAGS = new Set([
@@ -67,20 +66,13 @@
     }
   }
 
+  function getCore() {
+    return window.__ANTIGRAVITY_I18N_CORE__;
+  }
+
   function compileBundle(bundle) {
     state.exactMap = new Map(Object.entries((bundle && bundle.exact) || {}));
-    state.regexRules = ((bundle && bundle.regex) || [])
-      .map((item) => {
-        try {
-          return {
-            pattern: new RegExp(item.pattern, item.flags || ''),
-            replace: item.replace,
-          };
-        } catch {
-          return null;
-        }
-      })
-      .filter(Boolean);
+    state.regexRules = getCore().compileRegexRules((bundle && bundle.regex) || []);
   }
 
   function isIgnoredElement(el) {
@@ -92,38 +84,12 @@
     return false;
   }
 
-  function looksLikeNonUiText(text) {
-    if (!text) return true;
-    if (text.length > MAX_TEXT_LENGTH) return true;
-    if (!/[A-Za-z]/.test(text)) return true;
-    if (/^(https?:\/\/|file:\/\/|[A-Za-z]:\\|\/[\w.-]+\/)/.test(text)) return true;
-    return false;
-  }
-
   function translateString(raw) {
-    const leading = raw.match(/^\s*/)?.[0] ?? '';
-    const trailing = raw.match(/\s*$/)?.[0] ?? '';
-    const core = raw.trim();
-
-    if (looksLikeNonUiText(core)) return null;
-
-    if (state.exactMap.has(core)) {
-      return leading + state.exactMap.get(core) + trailing;
-    }
-
-    for (const rule of state.regexRules) {
-      if (rule.pattern.test(core)) {
-        const replaced = core.replace(rule.pattern, rule.replace);
-        if (replaced !== core) {
-          return leading + replaced + trailing;
-        }
-      }
-    }
-
-    if (state.collectMissing) {
-      state.missingKeys.add(core);
-    }
-    return null;
+    return getCore().translateText(raw, {
+      exactMap: state.exactMap,
+      regexRules: state.regexRules,
+      onMissing: state.collectMissing ? (k) => state.missingKeys.add(k) : undefined,
+    });
   }
 
   function processTextNode(node) {
@@ -132,7 +98,7 @@
 
     const currentValue = node.nodeValue ?? '';
     if (!state.originalTextMap.has(node)) {
-      if (looksLikeNonUiText(currentValue.trim())) return;
+      if (getCore().looksLikeNonUiText(currentValue.trim())) return;
       state.originalTextMap.set(node, currentValue);
     }
 
@@ -162,7 +128,7 @@
         state.originalAttrMap.set(el, attrStore);
       }
       if (!attrStore.has(attr)) {
-        if (looksLikeNonUiText(currentVal.trim())) continue;
+        if (getCore().looksLikeNonUiText(currentVal.trim())) continue;
         attrStore.set(attr, currentVal);
       }
 

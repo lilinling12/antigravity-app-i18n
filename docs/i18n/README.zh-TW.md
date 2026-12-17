@@ -28,7 +28,7 @@ Antigravity 2.0 桌面端是 Electron 應用程式，每次自動更新都會覆
 - **升級不失效、零檔案修改**：不修改 `app.asar` 與任何簽章檔案，應用程式升級後依然有效。
 - **零第三方依賴**：基於原生 Node.js（`>= 18`），無需 `npm install` 即可直接執行。
 - **嚴格防誤翻**：自動跳過 `<pre>`、`<code>`、`<textarea>`、`[contenteditable]`、終端機（`.xterm`）、程式碼編輯器、URL 與長段落，避免影響程式碼與 AI 對話內容。
-- **應用程式內即時切換語言**：隨時按 `Alt + Shift + K`（macOS 為 `Option + Shift + K`）開啟語言切換面板，無需重啟即可於 `English / 简体中文 / 繁體中文 / 日本語 / 한국어` 之間即時切換並自動記住選擇。
+- **應用程式內即時切換語言（指令面板）**：隨時按 `Alt + Shift + K`（macOS 為 `Option + Shift + K`）開啟支援搜尋與鍵盤導覽（`↑↓` / `Enter` / `Esc`）的語言切換面板，無需重啟即可於 8 種語言間即時切換並自動記住選擇。
 - **一鍵切換原文**：執行期間隨時按 `Alt + Shift + L`（Windows/Linux）或 `Option + Shift + L`（macOS）在「譯文 / 英文原文」之間即時切換。
 - **詞典熱重載**：修改 `locales/` 下任意 JSON 檔案，無需重新啟動軟體即可即時生效。
 - **便於社群協作**：依功能模組拆分詞典，配套自動化驗證、未命中詞條採集與 CI 檢查。
@@ -166,14 +166,21 @@ npm run install:shortcut -- --locale zh-TW
 
 ```text
 antigravity-app-i18n/
-├── locales/                      # 依模組拆分的語言包詞典
+├── docs/
+│   └── i18n/                     # 多語言 README（zh-CN/zh-TW/ja-JP/ko-KR/es-ES/fr-FR/de-DE）
+├── locales/                      # 依模組拆分的語言包詞典（7 套語言 100% 鍵對齊）
 │   ├── zh-CN/
 │   ├── zh-TW/
 │   ├── ja-JP/
-│   └── ko-KR/
+│   ├── ko-KR/
+│   ├── es-ES/
+│   ├── fr-FR/
+│   └── de-DE/
 ├── runtime/
-│   ├── core.mjs                  # 純函式翻譯與過濾核心（含單元測試）
-│   └── i18n-runtime.js           # 渲染程序 DOM 監聽、語言切換器與快速鍵
+│   ├── core.js                   # 瀏覽器與 Node 共享純函式核心（單一資料來源）
+│   ├── core.mjs                  # Node ESM 單元測試橋接模組
+│   ├── picker-ui.js              # Command-Palette Shadow DOM 語言切換器與 Toast
+│   └── i18n-runtime.js           # 渲染程序 DOM 監聽與快速鍵執行期
 ├── launcher/
 │   ├── index.mjs                 # 跨平台啟動器與本機 CDP 注入器
 │   ├── resolve-app.mjs           # 跨平台執行檔與 macOS .app 解析器
@@ -186,7 +193,7 @@ antigravity-app-i18n/
 │   └── merge-missing.mjs         # 未命中詞條篩選匯出工具
 ├── test/                         # 零依賴單元測試（node:test）
 ├── llms.txt                      # 供 AI Agent / CLI 讀取的標準操作手冊
-└── .github/                      # 三端 CI 矩陣、自動發布流、Issue 與 PR 範本
+└── .github/                      # 三端 CI 矩陣、自動發布流、Dependabot 與範本
 ```
 
 ## 安全與隱私

@@ -28,7 +28,7 @@ Antigravity 2.0 デスクトップは Electron アプリであり、自動アッ
 - **アップデートで消えない・ファイル無改変**：`app.asar` や署名済みバイナリを一切変更せず、アプリ更新後もそのまま動作します。
 - **外部依存ゼロ**：標準 Node.js（`>= 18`）のみで動作し、`npm install` は不要です。
 - **誤訳防止の安全な分離**：`<pre>`、`<code>`、`<textarea>`、`[contenteditable]`、ターミナル（`.xterm`）、エディター、URL、長文を自動的に除外し、コードや AI の応答を守ります。
-- **アプリ内で即座に言語切替**：`Alt + Shift + K`（macOS は `Option + Shift + K`）で言語スイッチャーを開き、再起動なしで `English / 简体中文 / 繁體中文 / 日本語 / 한국어` を即時切替・自動記憶できます。
+- **アプリ内で即座に言語切替（コマンドパレット）**：`Alt + Shift + K`（macOS は `Option + Shift + K`）で検索＆キーボード操作（`↑↓` / `Enter` / `Esc`）対応の言語スイッチャーを開き、再起動なしで全 8 言語を即時切替・自動記憶できます。
 - **ワンキー原文切替**：`Alt + Shift + L`（macOS は `Option + Shift + L`）でいつでも翻訳と英語原文を切り替えられます。
 - **辞書のホットリロード**：`locales/` 配下の JSON を編集すると、アプリを再起動せずに即座に反映されます。
 - **コミュニティ貢献しやすい設計**：機能別に分割された JSON 辞書、自動バリデーション、未翻訳キー収集ツール、CI チェックを完備しています。
@@ -166,14 +166,21 @@ npm run install:shortcut -- --locale ja-JP
 
 ```text
 antigravity-app-i18n/
-├── locales/                      # モジュール分割された翻訳辞書
+├── docs/
+│   └── i18n/                     # 多言語 README（zh-CN/zh-TW/ja-JP/ko-KR/es-ES/fr-FR/de-DE）
+├── locales/                      # モジュール分割された翻訳辞書（7 言語 100% 同期）
 │   ├── zh-CN/
 │   ├── zh-TW/
 │   ├── ja-JP/
-│   └── ko-KR/
+│   ├── ko-KR/
+│   ├── es-ES/
+│   ├── fr-FR/
+│   └── de-DE/
 ├── runtime/
-│   ├── core.mjs                  # 純粋関数による翻訳・フィルタリングコア
-│   └── i18n-runtime.js           # DOM 監視・言語スイッチャー・ショートカット
+│   ├── core.js                   # ブラウザ・Node 共有の純粋関数コア（Single Source of Truth）
+│   ├── core.mjs                  # ユニットテスト用 Node ESM ブリッジ
+│   ├── picker-ui.js              # Command-Palette Shadow DOM 言語スイッチャー＆Toast
+│   └── i18n-runtime.js           # DOM 監視＆ショートカットランタイム
 ├── launcher/
 │   ├── index.mjs                 # クロスプラットフォームランチャー＆CDP 注入器
 │   ├── resolve-app.mjs           # 実行ファイル＆macOS .app 自動解決
@@ -186,7 +193,7 @@ antigravity-app-i18n/
 │   └── merge-missing.mjs         # 未翻訳キー抽出ヘルパー
 ├── test/                         # ゼロ依存ユニットテスト（node:test）
 ├── llms.txt                      # AI エージェント / CLI 向け標準仕様書
-└── .github/                      # 3OS CI マトリクス・自動リリース・テンプレート
+└── .github/                      # 3OS CI マトリクス・自動リリース・Dependabot・テンプレート
 ```
 
 ## セキュリティとプライバシー

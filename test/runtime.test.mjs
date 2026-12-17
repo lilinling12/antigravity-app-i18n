@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   compileRegexRules,
+  escapeHtml,
   filterLocaleCodes,
   looksLikeNonUiText,
   translateText,
@@ -71,4 +72,11 @@ test('filterLocaleCodes 支持按代码、母语名与英文名不区分大小�
   assert.deepEqual(filterLocaleCodes(codes, 'jap', meta), ['ja-JP']);
   assert.deepEqual(filterLocaleCodes(codes, 'DE', meta), ['de-DE']);
   assert.deepEqual(filterLocaleCodes(codes, '한국', meta), ['ko-KR']);
+});
+
+test('escapeHtml 正确转义 HTML 特殊字符防止 XSS', () => {
+  assert.equal(
+    escapeHtml('<script>"alert(\'xss\')" & test</script>'),
+    '&lt;script&gt;&quot;alert(&#39;xss&#39;)&quot; &amp; test&lt;/script&gt;'
+  );
 });

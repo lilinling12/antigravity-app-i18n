@@ -336,12 +336,9 @@ async function main() {
   const options = parseArgs(process.argv.slice(2));
   const appPath = findAntigravityExecutable(options.appPath, ROOT_DIR);
   const port = options.port || (await getFreeLocalPort());
-  const pickerUiSource = fs.readFileSync(
-    path.join(ROOT_DIR, 'runtime', 'picker-ui.js'),
-    'utf8'
-  );
   const runtimeSource = [
-    pickerUiSource,
+    fs.readFileSync(path.join(ROOT_DIR, 'runtime', 'core.js'), 'utf8'),
+    fs.readFileSync(path.join(ROOT_DIR, 'runtime', 'picker-ui.js'), 'utf8'),
     fs.readFileSync(path.join(ROOT_DIR, 'runtime', 'i18n-runtime.js'), 'utf8'),
   ].join('\n');
 
