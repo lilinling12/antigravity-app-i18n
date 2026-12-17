@@ -43,7 +43,24 @@ Want to add another language (e.g., `ja-JP`, `ko-KR`, `de-DE`)? See [CONTRIBUTIN
 
 ## Quick Start
 
-### Prerequisites
+### Option A: One-Prompt Setup with Any AI Agent / CLI (Recommended)
+
+Copy and paste the prompt below into **Antigravity**, **Codex**, **Claude Code**, **Gemini CLI**, or **Cursor** — the agent will automatically clone the repo, run verification checks, and create a silent desktop shortcut for your OS:
+
+```text
+Please install https://github.com/lilinling12/antigravity-app-i18n for me following its llms.txt guide:
+1. Check that Node.js >= 18 and git are available.
+2. Clone the repo to a stable local folder (or git pull if it already exists).
+3. Run `npm run lint`, `npm run validate`, and `npm test` to verify.
+4. Run `npm run install:shortcut` (change to `-- --locale zh-TW` for Traditional Chinese) to create the native shortcut on my OS.
+5. Do not modify any Antigravity installation files. Tell me where the shortcut was created and how to launch it.
+```
+
+> AI Agent spec file: [`llms.txt`](./llms.txt)
+
+### Option B: Manual Setup
+
+#### Prerequisites
 
 - [Node.js](https://nodejs.org/) `>= 18.0.0`
 - Antigravity 2.0 Desktop installed

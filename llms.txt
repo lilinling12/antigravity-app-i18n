@@ -1,0 +1,40 @@
+# Antigravity App i18n — AI Agent Setup & Contribution Guide
+
+> Repository: https://github.com/lilinling12/antigravity-app-i18n
+> Purpose: Non-invasive, upgrade-safe community localization (zh-CN / zh-TW) for Antigravity 2.0 Desktop (Electron) using zero-dependency Node.js and local loopback CDP (`127.0.0.1`).
+
+## Hard Safety Rules for AI Agents
+
+1. NEVER modify Antigravity installation files or `resources/app.asar`.
+2. NEVER bind CDP debugging ports to `0.0.0.0` or external interfaces; always keep `127.0.0.1`.
+3. NEVER commit `missing-keys.json` or `config.local.json` (both are git-ignored and may contain user paths, emails, or conversation titles).
+4. NEVER introduce external npm runtime dependencies; keep pure Node.js `>= 18`.
+5. Keep `locales/zh-CN/` and `locales/zh-TW/` exact-key sets 100% aligned.
+
+## Automated Setup Procedure (Windows / macOS / Linux)
+
+When a user asks an AI agent (Antigravity, Codex, Claude Code, Gemini CLI, Cursor, etc.) to install this language pack:
+
+1. Check Node.js version (`node -v` must be `>= 18.0.0`) and `git --version`.
+2. Clone the repository into a stable user directory (e.g. `~/antigravity-app-i18n` on macOS/Linux or `%USERPROFILE%\antigravity-app-i18n` on Windows). If already cloned, run `git pull`.
+3. Verify repository integrity (no `npm install` needed):
+   - `npm run lint`
+   - `npm run validate`
+   - `npm test`
+4. Create the native launcher shortcut for the user's preferred locale (`zh-CN` default, or `zh-TW`):
+   - `npm run install:shortcut` (or `npm run install:shortcut -- --locale zh-TW`)
+   - Windows: creates silent no-console `Desktop/Antigravity (中文).lnk`
+   - macOS: creates `~/Applications/Antigravity (中文).app`
+   - Linux: creates `~/.local/share/applications/antigravity-i18n-zh-cn.desktop`
+5. Tell the user:
+   - Fully quit any running Antigravity 2.0 instance (including system tray / menu bar) and wait 2 seconds.
+   - Double-click the new `Antigravity (中文)` icon to launch with localization enabled.
+   - Press `Alt + Shift + L` (Windows/Linux) or `Option + Shift + L` (macOS) anytime to toggle original English.
+
+## Adding Missing Translations After App Updates
+
+1. Run `npm run dev:collect` to launch Antigravity 2.0 in collector mode.
+2. Browse new UI screens; untranslated UI text is written to `missing-keys.json`.
+3. Filter out personal data (emails, project names, conversation titles, code snippets) and third-party brand names.
+4. Add generic official UI strings to the matching module under `locales/zh-CN/` (`common.json`, `sidebar.json`, `settings.json`, `chat.json`, `shortcuts.json`, `marketplace.json`, or `regex.json`) and mirror the exact same keys in `locales/zh-TW/`.
+5. Run `npm run lint && npm run validate && npm test` before committing.

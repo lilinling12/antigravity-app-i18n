@@ -43,7 +43,24 @@ Antigravity 2.0 桌面端是 Electron 应用，每次自动更新都会覆盖安
 
 ## 快速开始
 
-### 环境要求
+### 方式一：发给任意 AI Agent / CLI 一键自动安装（推荐）
+
+直接把下面这段提示词复制给 **Antigravity、Codex、Claude Code、Gemini CLI 或 Cursor**，AI 会自动帮你克隆仓库、校验环境并建好无黑框桌面快捷方式：
+
+```text
+请参考 https://github.com/lilinling12/antigravity-app-i18n 中的 llms.txt 帮我安装 Antigravity 2.0 桌面端中文语言包：
+1. 检查本机 Node.js (>= 18) 与 git 是否可用；
+2. 将仓库克隆到一个稳定的本地目录（若已存在则 git pull 更新）；
+3. 运行 `npm run lint`、`npm run validate` 和 `npm test` 确认正常；
+4. 运行 `npm run install:shortcut`（如需繁体中文请加 `-- --locale zh-TW`）自动创建当前系统的启动图标；
+5. 不要修改 Antigravity 安装目录里的任何文件，完成后告诉我快捷方式位置和启动方法。
+```
+
+> 供 AI Agent 读取的标准化操作手册：[`llms.txt`](./llms.txt)
+
+### 方式二：手动安装
+
+#### 环境要求
 
 - [Node.js](https://nodejs.org/) `>= 18.0.0`
 - 已安装 Antigravity 2.0 桌面端

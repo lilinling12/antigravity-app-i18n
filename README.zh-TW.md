@@ -27,7 +27,24 @@
 
 ## 快速開始
 
-### 1. 連通性測試（PoC）
+### 方式一：交給任意 AI Agent / CLI 一鍵自動安裝（推薦）
+
+直接將以下提示詞複製給 **Antigravity、Codex、Claude Code、Gemini CLI 或 Cursor**，AI 會自動完成克隆、驗證與桌面啟動圖示建立：
+
+```text
+請參考 https://github.com/lilinling12/antigravity-app-i18n 中的 llms.txt 幫我安裝 Antigravity 2.0 桌面端繁體中文語言包：
+1. 檢查本機 Node.js (>= 18) 與 git 是否可用；
+2. 將儲存庫複製到穩定的本機目錄（若已存在則 git pull 更新）；
+3. 執行 `npm run lint`、`npm run validate` 與 `npm test` 確認正常；
+4. 執行 `npm run install:shortcut -- --locale zh-TW` 自動建立目前系統的啟動圖示；
+5. 不要修改 Antigravity 安裝目錄中的任何檔案，完成後告訴我捷徑位置與啟動方式。
+```
+
+> 供 AI Agent 讀取的標準化操作手冊：[`llms.txt`](./llms.txt)
+
+### 方式二：手動安裝
+
+#### 1. 連通性測試（PoC）
 
 請先完整結束執行中的 Antigravity 2.0，然後執行：
 
