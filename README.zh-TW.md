@@ -194,6 +194,20 @@ antigravity-app-i18n/
 
 詳情請參閱 [SECURITY.md](./SECURITY.md)。
 
+## 常見問題（FAQ）
+
+### Antigravity 2.0 桌面端要如何切換為繁體中文、日語或韓語？
+執行 `npm run install:shortcut -- --locale zh-TW`（或使用免 Git 一行指令 / AI 一鍵安裝提示詞）建立桌面捷徑，先完整結束原版 Antigravity 2.0，再點擊新圖示啟動即可。執行期間隨時按 `Alt + Shift + K`（macOS 為 `Option + Shift + K`）可免重啟即時切換語言。
+
+### Antigravity 2.0 自動更新後，翻譯會失效嗎？
+不會。本專案不修改 `resources/app.asar` 與安裝目錄中的任何檔案，官方更新後依然有效。
+
+### 會不會誤翻程式碼或上傳對話資料？
+不會。引擎自動跳過程式碼區塊、終端機、編輯器、輸入框與 URL，僅翻譯 UI 殼層；所有詞典 100% 本機離線載入，連接埠僅繫結 `127.0.0.1`，不外傳任何資料。
+
+### 如何解除安裝或恢復原始英文介面？
+直接點擊原版 Antigravity 2.0 圖示啟動即可立即還原英文，刪除本資料夾與建立的捷徑即完成移除，無任何殘留。
+
 ## 參與貢獻
 
 歡迎透過 Issue 或 Pull Request 補充詞條、功能或新增語言包！提交前請參閱 [CONTRIBUTING.md](./CONTRIBUTING.md) 與 [行為準則](./CODE_OF_CONDUCT.md)。

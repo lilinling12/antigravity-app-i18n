@@ -194,6 +194,20 @@ antigravity-app-i18n/
 
 자세한 내용은 [SECURITY.md](./SECURITY.md)를 확인하세요.
 
+## 자주 묻는 질문 (FAQ)
+
+### Antigravity 2.0 데스크톱을 한국어로 변경하려면 어떻게 하나요?
+`npm run install:shortcut -- --locale ko-KR`(또는 위 Git 없는 한 줄 명령 / AI 원프롬프트)로 바로가기를 만든 뒤, 실행 중인 Antigravity 2.0을 완전히 종료하고 새 아이콘으로 실행하세요. 실행 중 `Alt + Shift + K`(macOS: `Option + Shift + K`)로 재시작 없이 언어를 즉시 전환할 수 있습니다.
+
+### Antigravity 2.0이 자동 업데이트되면 번역이 사라지나요?
+아니요. `resources/app.asar`나 설치 폴더의 파일을 수정하지 않으므로 공식 업데이트 후에도 그대로 유지됩니다.
+
+### 코드나 채팅 내용이 잘못 번역되거나 외부로 전송되나요?
+아니요. 코드 블록, 터미널, 편집기, 입력창, URL은 자동으로 번역에서 제외되며 100% 로컬 JSON 사전과 `127.0.0.1`만 사용하므로 어떤 데이터도 외부로 전송되지 않습니다.
+
+### 제거하거나 원래 영어 UI로 되돌리려면 어떻게 하나요?
+기존 Antigravity 2.0 아이콘으로 실행하면 즉시 원래 영어 UI로 돌아오며, 이 폴더와 생성된 바로가기를 삭제하면 흔적 없이 제거됩니다.
+
 ## 기여하기
 
 번역 개선이나 새 언어 추가 PR을 환영합니다! 제출 전 [CONTRIBUTING.md](./CONTRIBUTING.md)와 [행동 강령](./CODE_OF_CONDUCT.md)을 읽어주세요.

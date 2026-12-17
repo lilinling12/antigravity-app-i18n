@@ -191,6 +191,20 @@ antigravity-app-i18n/
 
 See [SECURITY.md](./SECURITY.md) for details.
 
+## FAQ
+
+### How do I change Antigravity 2.0 Desktop to Chinese, Japanese, or Korean?
+Run `npm run install:shortcut` (or use the one-line ZIP install / AI agent prompt above), fully quit any running Antigravity 2.0 instance, and launch via the generated shortcut. Press `Alt + Shift + K` (`Option + Shift + K` on macOS) anytime to switch between `English`, `简体中文`, `繁體中文`, `日本語`, and `한국어` live without restarting.
+
+### Will translations break after Antigravity 2.0 auto-updates?
+No. Because this project never modifies `resources/app.asar` or any file in the installation directory, official updates cannot overwrite your language pack.
+
+### Is it safe? Does it upload my code or chat messages?
+Yes, it is 100% offline and loopback-only (`127.0.0.1`). All translations come from local JSON files under `locales/`, and code blocks, terminals, editors, and chat message content are isolated from translation.
+
+### How do I uninstall or revert to stock English?
+Simply launch Antigravity 2.0 from its original shortcut and delete this folder (plus the generated desktop shortcut). Zero residue is left in Antigravity's installation directory.
+
 ## Contributing
 
 Contributions are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) and our [Code of Conduct](./CODE_OF_CONDUCT.md) before submitting a Pull Request.
