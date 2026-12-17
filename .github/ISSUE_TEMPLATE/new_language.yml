@@ -1,0 +1,24 @@
+name: Request or Contribute a New Language / 申请或认领新语言包
+description: Propose a new locale or volunteer to translate one / 申请新增语言或认领翻译
+labels: ["translation", "enhancement"]
+body:
+  - type: input
+    id: locale_code
+    attributes:
+      label: BCP 47 Locale Code / 语言代码
+      placeholder: "e.g., es-ES / fr-FR / de-DE / ru-RU"
+    validations:
+      required: true
+  - type: input
+    id: native_name
+    attributes:
+      label: Native Language Name / 语言本地名称
+      placeholder: "e.g., Español / Français / Deutsch"
+    validations:
+      required: true
+  - type: checkboxes
+    id: volunteer
+    attributes:
+      label: Can you help review or submit a PR? / 是否愿意协助审核或提交 PR？
+      options:
+        - label: Yes, I can help translate or review this language pack / 是的，我可以协助翻译或校对

@@ -6,7 +6,7 @@ body:
     id: locale
     attributes:
       label: Locale / 语言代码
-      placeholder: "e.g., zh-CN / zh-TW"
+      placeholder: "e.g., zh-CN / zh-TW / ja-JP / ko-KR"
     validations:
       required: true
   - type: textarea
