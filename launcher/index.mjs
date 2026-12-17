@@ -272,22 +272,43 @@ async function waitForTargets(port, timeoutMs = 15000) {
   return [];
 }
 
-async function injectToTarget(target, runtimeSource, bundle, devCollect) {
-  const client = new MinimalCdpClient(target.webSocketDebuggerUrl);
-  await client.connect();
+function isInjectablePage(target) {
+  if (!target || target.type !== 'page' || !target.webSocketDebuggerUrl) {
+    return false;
+  }
+  const url = target.url || '';
+  if (
+    url.startsWith('data:') ||
+    url.startsWith('about:') ||
+    url.startsWith('devtools:')
+  ) {
+    return false;
+  }
+  return true;
+}
 
+function formatTargetLabel(target) {
+  const raw = target.title || target.url || target.id || '(untitled)';
+  return raw.length > 80 ? `${raw.slice(0, 77)}...` : raw;
+}
+
+async function applyRuntime(client, runtimeSource, bundle, devCollect) {
   const payload = JSON.stringify({
     exact: bundle.exact,
     regex: bundle.regex,
     collectMissing: devCollect,
   });
-
   const evalScript = `${runtimeSource}\nwindow.__ANTIGRAVITY_I18N__.applyConfig(${payload});`;
   await client.send('Runtime.evaluate', {
     expression: evalScript,
     returnByValue: true,
   });
+}
 
+async function injectToTarget(target, runtimeSource, bundle, devCollect) {
+  const client = new MinimalCdpClient(target.webSocketDebuggerUrl);
+  await client.connect();
+  await applyRuntime(client, runtimeSource, bundle, devCollect);
   return client;
 }
 
@@ -308,7 +329,7 @@ async function main() {
     detached: false,
   });
 
-  const targets = await waitForTargets(port, 15000);
+  const targets = await waitForTargets(port, 20000);
   if (targets.length === 0) {
     console.error(
       '[launcher] 未能连接到本地 CDP 端口。\n' +
@@ -320,14 +341,12 @@ async function main() {
     return;
   }
 
-  const pageTargets = targets.filter(
-    (t) => t.type === 'page' && t.webSocketDebuggerUrl
-  );
+  const pageTargets = targets.filter(isInjectablePage);
 
   if (options.poc) {
-    console.log(`[poc] 连通成功！共发现 ${pageTargets.length} 个页面目标：`);
+    console.log(`[poc] 连通成功！共发现 ${pageTargets.length} 个可注入页面目标：`);
     for (const t of pageTargets) {
-      console.log(`  - ${t.title || '(untitled)'} | ${t.url}`);
+      console.log(`  - ${formatTargetLabel(t)}`);
     }
     console.log('[poc] 验证通过，你可以直接运行 npm start 启用中文语言包。');
     return;
@@ -339,12 +358,11 @@ async function main() {
   async function syncTargets() {
     try {
       const currentTargets = await fetchJson(`http://127.0.0.1:${port}/json`);
-      const pages = currentTargets.filter(
-        (t) => t.type === 'page' && t.webSocketDebuggerUrl
-      );
+      const pages = currentTargets.filter(isInjectablePage);
 
       for (const page of pages) {
-        if (!clients.has(page.id) || clients.get(page.id).closed) {
+        const existing = clients.get(page.id);
+        if (!existing || existing.closed) {
           try {
             const client = await injectToTarget(
               page,
@@ -353,10 +371,26 @@ async function main() {
               options.devCollect
             );
             clients.set(page.id, client);
-            console.log(`[i18n] 已注入页面: ${page.title || page.url}`);
+            console.log(`[i18n] 已注入页面: ${formatTargetLabel(page)}`);
           } catch (err) {
             console.warn(`[i18n] 页面注入失败 (${page.id}): ${err.message}`);
           }
+          continue;
+        }
+
+        // 检测页面是否发生跳转或刷新重载，若运行时丢失则自动重注入
+        try {
+          const check = await existing.send('Runtime.evaluate', {
+            expression: 'Boolean(window.__ANTIGRAVITY_I18N__)',
+            returnByValue: true,
+          });
+          if (!check?.result?.value) {
+            await applyRuntime(existing, runtimeSource, bundle, options.devCollect);
+            console.log(`[i18n] 检测到页面重载，已自动重新注入: ${formatTargetLabel(page)}`);
+          }
+        } catch {
+          existing.close();
+          clients.delete(page.id);
         }
       }
     } catch {
