@@ -197,8 +197,7 @@
         .backdrop {
           position: fixed;
           inset: 0;
-          background: rgba(0, 0, 0, 0.48);
-          backdrop-filter: blur(6px);
+          background: rgba(0, 0, 0, 0.45);
           display: flex;
           align-items: flex-start;
           justify-content: center;
