@@ -210,7 +210,7 @@
           to { opacity: 1; }
         }
         .card {
-          width: 460px;
+          width: 480px;
           max-width: calc(100vw - 32px);
           background: #141519;
           color: #f4f4f5;
@@ -219,11 +219,44 @@
           overflow: hidden;
           box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
         }
+        .header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          padding: 10px 14px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+          background: rgba(255, 255, 255, 0.025);
+        }
+        .brand {
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
+          font-size: 12.5px;
+          font-weight: 600;
+          color: #f4f4f5;
+          white-space: nowrap;
+        }
+        .brand-icon {
+          width: 14px;
+          height: 14px;
+          color: #a1a1aa;
+          flex-shrink: 0;
+        }
+        .brand-dot {
+          color: #71717a;
+          font-weight: 400;
+        }
+        .brand-sub {
+          font-size: 12px;
+          font-weight: 400;
+          color: #a1a1aa;
+        }
         .search-bar {
           display: flex;
           align-items: center;
           gap: 10px;
-          padding: 12px 14px;
+          padding: 11px 14px;
           border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
         .search-icon {
@@ -330,16 +363,16 @@
           display: flex;
           align-items: center;
           justify-content: space-between;
-          flex-wrap: wrap;
           gap: 8px;
           padding: 9px 14px;
           border-top: 1px solid rgba(255, 255, 255, 0.08);
-          background: rgba(255, 255, 255, 0.02);
+          background: rgba(255, 255, 255, 0.025);
           font-size: 11px;
           color: #a1a1aa;
+          white-space: nowrap;
         }
         .footer-keys {
-          display: flex;
+          display: inline-flex;
           align-items: center;
           gap: 10px;
         }
@@ -351,11 +384,13 @@
         kbd {
           font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
           font-size: 10.5px;
+          line-height: 1.2;
           padding: 1px 5px;
           border-radius: 4px;
           background: rgba(255, 255, 255, 0.08);
           border: 1px solid rgba(255, 255, 255, 0.14);
           color: #e4e4e7;
+          white-space: nowrap;
         }
         @media (prefers-color-scheme: light) {
           .card {
@@ -364,6 +399,12 @@
             border-color: rgba(0, 0, 0, 0.1);
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
           }
+          .header {
+            border-bottom-color: rgba(0, 0, 0, 0.08);
+            background: rgba(0, 0, 0, 0.02);
+          }
+          .brand { color: #18181b; }
+          .brand-icon, .brand-sub { color: #52525b; }
           .search-bar { border-bottom-color: rgba(0, 0, 0, 0.08); }
           .search-input { color: #18181b; }
           .count-pill, .code-tag {
@@ -392,6 +433,18 @@
       </style>
       <div class="backdrop">
         <div class="card" role="dialog" aria-modal="true" aria-label="${escapeHtml(ui.title)}">
+          <div class="header">
+            <span class="brand">
+              <svg class="brand-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="10" cy="10" r="7.5"></circle>
+                <path d="M2.8 10h14.4M10 2.5c2.2 2.1 3.3 4.7 3.3 7.5S12.2 15.4 10 17.5C7.8 15.4 6.7 12.8 6.7 10S7.8 4.6 10 2.5z"></path>
+              </svg>
+              <span>Antigravity i18n</span>
+              <span class="brand-dot">·</span>
+              <span class="brand-sub">${escapeHtml(ui.title)}</span>
+            </span>
+            <kbd title="${escapeHtml(ui.title)}">${modKey}+Shift+K</kbd>
+          </div>
           <div class="search-bar">
             <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
               <circle cx="9" cy="9" r="6"></circle>
@@ -402,9 +455,8 @@
           </div>
           <div class="list" role="listbox"></div>
           <div class="footer">
-            <span class="key-item"><kbd>${modKey}+Shift+K</kbd> ${escapeHtml(ui.title)}</span>
+            <span class="key-item"><kbd>${modKey}+Shift+L</kbd> ${escapeHtml(ui.originalHint)}</span>
             <div class="footer-keys">
-              <span class="key-item"><kbd>${modKey}+Shift+L</kbd> ${escapeHtml(ui.originalHint)}</span>
               <span class="key-item"><kbd>↑↓</kbd> ${escapeHtml(ui.navHint)}</span>
               <span class="key-item"><kbd>Enter</kbd> ${escapeHtml(ui.applyHint)}</span>
               <span class="key-item"><kbd>Esc</kbd> ${escapeHtml(ui.closeHint)}</span>
