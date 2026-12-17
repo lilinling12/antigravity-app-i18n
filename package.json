@@ -45,6 +45,8 @@
     "language-pack",
     "zh-cn",
     "zh-tw",
+    "ja-jp",
+    "ko-kr",
     "electron"
   ],
   "license": "MIT"

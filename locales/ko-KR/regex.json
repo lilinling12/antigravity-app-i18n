@@ -1,0 +1,282 @@
+[
+  {
+    "pattern": "^(\\d+) files? changed$",
+    "replace": "$1개 파일 변경됨"
+  },
+  {
+    "pattern": "^(\\d+) background tasks? running$",
+    "replace": "백그라운드 작업 $1개 실행 중"
+  },
+  {
+    "pattern": "^(\\d+) subagents? active$",
+    "replace": "하위 에이전트 $1개 활성"
+  },
+  {
+    "pattern": "^(\\d+) active conversations?$",
+    "replace": "활성 대화 $1개"
+  },
+  {
+    "pattern": "^Updated (\\d+) minutes? ago$",
+    "replace": "$1분 전 업데이트됨"
+  },
+  {
+    "pattern": "^Updated (\\d+) hours? ago$",
+    "replace": "$1시간 전 업데이트됨"
+  },
+  {
+    "pattern": "^(\\d+)% left$",
+    "replace": "$1% 남음"
+  },
+  {
+    "pattern": "^Resets in (\\d+)d (\\d+)h$",
+    "replace": "$1일 $2시간 후 초기화"
+  },
+  {
+    "pattern": "^Resets in (\\d+)h (\\d+)m$",
+    "replace": "$1시간 $2분 후 초기화"
+  },
+  {
+    "pattern": "^See (\\d+) more$",
+    "replace": "$1개 더 보기"
+  },
+  {
+    "pattern": "^See (\\d+) more skills and rules$",
+    "replace": "스킬 및 규칙 $1개 더 보기"
+  },
+  {
+    "pattern": "^See more in (.+)$",
+    "replace": "$1 더 보기"
+  },
+  {
+    "pattern": "^Show (\\d+) breakdowns?$",
+    "replace": "세부 내역 $1개 표시"
+  },
+  {
+    "pattern": "^Version (.+)$",
+    "replace": "버전 $1"
+  },
+  {
+    "pattern": "^Your plan: (.+)$",
+    "replace": "현재 요금제: $1"
+  },
+  {
+    "pattern": "^Install (.+)$",
+    "replace": "$1 설치"
+  },
+  {
+    "pattern": "^Details for (.+)$",
+    "replace": "$1 세부 정보"
+  },
+  {
+    "pattern": "^More actions for (.+)$",
+    "replace": "$1 더 많은 작업"
+  },
+  {
+    "pattern": "^Plugin: (.+)$",
+    "replace": "플러그인: $1"
+  },
+  {
+    "pattern": "^Fix with Agent: (.+)$",
+    "replace": "에이전트로 수정: $1"
+  },
+  {
+    "pattern": "^Add shortcut for (.+)$",
+    "replace": "$1 단축키 추가"
+  },
+  {
+    "pattern": "^Remove shortcut (.+) for (.+)$",
+    "replace": "$2의 단축키 $1 제거"
+  },
+  {
+    "pattern": "^Shortcut (.+) for (.+)$",
+    "replace": "$2의 단축키 $1"
+  },
+  {
+    "pattern": "^Good to see you, (.+)\\. What's next\\?$",
+    "replace": "반갑습니다, $1님. 다음에는 무엇을 할까요?"
+  },
+  {
+    "pattern": "^Welcome back, (.+)\\. Where should we pick up\\?$",
+    "replace": "다시 오신 것을 환영합니다, $1님. 어디서부터 이어갈까요?"
+  },
+  {
+    "pattern": "^Hey (.+), what should we build today\\?$",
+    "replace": "안녕하세요 $1님, 오늘은 무엇을 만들어 볼까요?"
+  },
+  {
+    "pattern": "^Select model, current: (.+)$",
+    "replace": "모델 선택 (현재: $1)"
+  },
+  {
+    "pattern": "^Select project, current: (.+)$",
+    "replace": "프로젝트 선택 (현재: $1)"
+  },
+  {
+    "pattern": "^Where the agent runs, current: (.+)$",
+    "replace": "에이전트 실행 위치 (현재: $1)"
+  },
+  {
+    "pattern": "^Agent permissions preset selector, current: (.+)$",
+    "replace": "에이전트 권한 프리셋 (현재: $1)"
+  },
+  {
+    "pattern": "^Send feedback as (.+)$",
+    "replace": "$1 계정으로 피드백 보내기"
+  },
+  {
+    "pattern": "^Rules: ([\\d,]+) tokens$",
+    "replace": "규칙: $1 토큰"
+  },
+  {
+    "pattern": "^Skills: ([\\d,]+) tokens$",
+    "replace": "스킬: $1 토큰"
+  },
+  {
+    "pattern": "^Mcp Tools: ([\\d,]+) tokens$",
+    "replace": "MCP 도구: $1 토큰"
+  },
+  {
+    "pattern": "^You have used some of your 5-hour limit, it will fully refresh in (\\d+) hours?, (\\d+) minutes?\\.$",
+    "replace": "5시간 한도의 일부를 사용했습니다. $1시간 $2분 후 완전히 초기화됩니다."
+  },
+  {
+    "pattern": "^You have used some of your weekly limit, it will fully refresh in (\\d+) days?, (\\d+) hours?\\.$",
+    "replace": "주간 한도의 일부를 사용했습니다. $1일 $2시간 후 완전히 초기화됩니다."
+  },
+  {
+    "pattern": "^Select Environment \\((.+)\\)$",
+    "replace": "실행 환경 선택 ($1)"
+  },
+  {
+    "pattern": "^Add ([A-Z][A-Za-z0-9._-]+)$",
+    "replace": "$1 추가"
+  },
+  {
+    "pattern": "^Work locally on (.+)$",
+    "replace": "로컬 $1에서 작업"
+  },
+  {
+    "pattern": "^Worktree from (.+)$",
+    "replace": "$1에서 워크트리 생성"
+  },
+  {
+    "pattern": "^(\\d+) cookies?$",
+    "replace": "쿠키 $1개"
+  },
+  {
+    "pattern": "^(\\d+) results?$",
+    "replace": "결과 $1건"
+  },
+  {
+    "pattern": "^(\\d+) tools?$",
+    "replace": "도구 $1개"
+  },
+  {
+    "pattern": "^(\\d+)m ago$",
+    "replace": "$1분 전"
+  },
+  {
+    "pattern": "^(\\d+)h ago$",
+    "replace": "$1시간 전"
+  },
+  {
+    "pattern": "^(\\d+)d ago$",
+    "replace": "$1일 전"
+  },
+  {
+    "pattern": "^Worked for (.+)$",
+    "replace": "$1 동안 작업함"
+  },
+  {
+    "pattern": "^Turn (\\d+) of (\\d+)$",
+    "replace": "$1 / $2 턴"
+  },
+  {
+    "pattern": "^Fold lines (\\d+-\\d+)$",
+    "replace": "$1줄 접기"
+  },
+  {
+    "pattern": "^Delete cookies for (.+)$",
+    "replace": "$1의 쿠키 삭제"
+  },
+  {
+    "pattern": "^Load older messages, showing (\\d+) of (\\d+)$",
+    "replace": "이전 메시지 불러오기 ($1 / $2 표시 중)"
+  },
+  {
+    "pattern": "^([A-Za-z]+), voice (\\d+) of (\\d+)$",
+    "replace": "$1 (음성 $2 / $3)"
+  },
+  {
+    "pattern": "^Voice speed, (.+)$",
+    "replace": "음성 속도: $1"
+  },
+  {
+    "pattern": "^Voice mode, (.+)$",
+    "replace": "음성 모드: $1"
+  },
+  {
+    "pattern": "^Started voice chat · (.+)$",
+    "replace": "음성 채팅 시작됨 · $1"
+  },
+  {
+    "pattern": "^Updated (\\d{1,2}:\\d{2})$",
+    "replace": "$1 업데이트됨"
+  },
+  {
+    "pattern": "^Conversation: (.+)$",
+    "replace": "대화: $1"
+  },
+  {
+    "pattern": "^Thinking for (.+)$",
+    "replace": "$1 동안 생각함"
+  },
+  {
+    "pattern": "^\\+(\\d+) more lines$",
+    "replace": "$1줄 더 보기"
+  },
+  {
+    "pattern": "^Preparing tool calls \\((\\d+)\\)$",
+    "replace": "도구 호출 준비 중 ($1)"
+  },
+  {
+    "pattern": "^Line (\\d+) → (\\d+)$",
+    "replace": "$1 → $2줄"
+  },
+  {
+    "pattern": "^Editing (.+)$",
+    "replace": "$1 편집 중"
+  },
+  {
+    "pattern": "^Reading (.+)$",
+    "replace": "$1 읽는 중"
+  },
+  {
+    "pattern": "^(\\d+) pinned conversations?$",
+    "replace": "고정된 대화 $1개"
+  },
+  {
+    "pattern": "^(\\d+)/(\\d+) steps$",
+    "replace": "$1/$2단계"
+  },
+  {
+    "pattern": "^(\\d+)/(\\d+) steps\\. Show plan$",
+    "replace": "$1/$2단계 · 계획 보기"
+  },
+  {
+    "pattern": "^Model unavailable, retrying in (\\d+s) \\(attempt (\\d+)/(\\d+)\\)$",
+    "replace": "모델을 사용할 수 없습니다. $1 후 재시도합니다 ($2/$3회차)"
+  },
+  {
+    "pattern": "^Models within this group: (.+)$",
+    "replace": "이 그룹의 모델: $1"
+  },
+  {
+    "pattern": "^No more older messages, showing (\\d+) of (\\d+)$",
+    "replace": "이전 메시지가 더 이상 없습니다 ($1 / $2 표시 중)"
+  },
+  {
+    "pattern": "^Project: (.+)$",
+    "replace": "프로젝트: $1"
+  }
+]

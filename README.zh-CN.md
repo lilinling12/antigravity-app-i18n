@@ -38,8 +38,10 @@ Antigravity 2.0 桌面端是 Electron 应用，每次自动更新都会覆盖安
 | :--- | :--- | :--- | :--- |
 | `zh-CN` | 简体中文 | 786 精确 + 70 正则 | 维护中 |
 | `zh-TW` | 繁體中文 | 786 精确 + 70 正则 | 维护中 |
+| `ja-JP` | 日本語（日语） | 786 精确 + 70 正则 | 维护中 |
+| `ko-KR` | 한국어（韩语） | 786 精确 + 70 正则 | 维护中 |
 
-欢迎提交 PR 新增更多语言（如 `ja-JP`、`ko-KR` 等），详见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+欢迎提交 PR 新增更多语言（如 `es-ES`、`fr-FR`、`de-DE` 等），详见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
 ## 快速开始
 

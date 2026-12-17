@@ -1,0 +1,282 @@
+[
+  {
+    "pattern": "^(\\d+) files? changed$",
+    "replace": "$1 個のファイルが変更されました"
+  },
+  {
+    "pattern": "^(\\d+) background tasks? running$",
+    "replace": "$1 個のバックグラウンドタスクを実行中"
+  },
+  {
+    "pattern": "^(\\d+) subagents? active$",
+    "replace": "$1 個のサブエージェントが稼働中"
+  },
+  {
+    "pattern": "^(\\d+) active conversations?$",
+    "replace": "$1 件のアクティブな会話"
+  },
+  {
+    "pattern": "^Updated (\\d+) minutes? ago$",
+    "replace": "$1 分前に更新"
+  },
+  {
+    "pattern": "^Updated (\\d+) hours? ago$",
+    "replace": "$1 時間前に更新"
+  },
+  {
+    "pattern": "^(\\d+)% left$",
+    "replace": "残り $1%"
+  },
+  {
+    "pattern": "^Resets in (\\d+)d (\\d+)h$",
+    "replace": "$1 日 $2 時間後にリセット"
+  },
+  {
+    "pattern": "^Resets in (\\d+)h (\\d+)m$",
+    "replace": "$1 時間 $2 分後にリセット"
+  },
+  {
+    "pattern": "^See (\\d+) more$",
+    "replace": "さらに $1 件表示"
+  },
+  {
+    "pattern": "^See (\\d+) more skills and rules$",
+    "replace": "他 $1 件のスキルとルールを表示"
+  },
+  {
+    "pattern": "^See more in (.+)$",
+    "replace": "$1 をもっと見る"
+  },
+  {
+    "pattern": "^Show (\\d+) breakdowns?$",
+    "replace": "$1 件の内訳を表示"
+  },
+  {
+    "pattern": "^Version (.+)$",
+    "replace": "バージョン $1"
+  },
+  {
+    "pattern": "^Your plan: (.+)$",
+    "replace": "現在のプラン：$1"
+  },
+  {
+    "pattern": "^Install (.+)$",
+    "replace": "$1 をインストール"
+  },
+  {
+    "pattern": "^Details for (.+)$",
+    "replace": "$1 の詳細"
+  },
+  {
+    "pattern": "^More actions for (.+)$",
+    "replace": "$1 のその他のアクション"
+  },
+  {
+    "pattern": "^Plugin: (.+)$",
+    "replace": "プラグイン：$1"
+  },
+  {
+    "pattern": "^Fix with Agent: (.+)$",
+    "replace": "エージェントで修正：$1"
+  },
+  {
+    "pattern": "^Add shortcut for (.+)$",
+    "replace": "$1 にショートカットを追加"
+  },
+  {
+    "pattern": "^Remove shortcut (.+) for (.+)$",
+    "replace": "$2 のショートカット $1 を削除"
+  },
+  {
+    "pattern": "^Shortcut (.+) for (.+)$",
+    "replace": "$2 のショートカット $1"
+  },
+  {
+    "pattern": "^Good to see you, (.+)\\. What's next\\?$",
+    "replace": "こんにちは、$1 さん。次は何をしましょうか？"
+  },
+  {
+    "pattern": "^Welcome back, (.+)\\. Where should we pick up\\?$",
+    "replace": "おかえりなさい、$1 さん。どこから続けましょうか？"
+  },
+  {
+    "pattern": "^Hey (.+), what should we build today\\?$",
+    "replace": "$1 さん、今日は何を作りましょうか？"
+  },
+  {
+    "pattern": "^Select model, current: (.+)$",
+    "replace": "モデルを選択（現在：$1）"
+  },
+  {
+    "pattern": "^Select project, current: (.+)$",
+    "replace": "プロジェクトを選択（現在：$1）"
+  },
+  {
+    "pattern": "^Where the agent runs, current: (.+)$",
+    "replace": "エージェントの実行先（現在：$1）"
+  },
+  {
+    "pattern": "^Agent permissions preset selector, current: (.+)$",
+    "replace": "エージェント権限プリセット（現在：$1）"
+  },
+  {
+    "pattern": "^Send feedback as (.+)$",
+    "replace": "$1 としてフィードバックを送信"
+  },
+  {
+    "pattern": "^Rules: ([\\d,]+) tokens$",
+    "replace": "ルール：$1 トークン"
+  },
+  {
+    "pattern": "^Skills: ([\\d,]+) tokens$",
+    "replace": "スキル：$1 トークン"
+  },
+  {
+    "pattern": "^Mcp Tools: ([\\d,]+) tokens$",
+    "replace": "MCP ツール：$1 トークン"
+  },
+  {
+    "pattern": "^You have used some of your 5-hour limit, it will fully refresh in (\\d+) hours?, (\\d+) minutes?\\.$",
+    "replace": "5 時間上限の一部を使用しています。$1 時間 $2 分後に完全にリセットされます。"
+  },
+  {
+    "pattern": "^You have used some of your weekly limit, it will fully refresh in (\\d+) days?, (\\d+) hours?\\.$",
+    "replace": "週間上限の一部を使用しています。$1 日 $2 時間後に完全にリセットされます。"
+  },
+  {
+    "pattern": "^Select Environment \\((.+)\\)$",
+    "replace": "実行環境を選択 ($1)"
+  },
+  {
+    "pattern": "^Add ([A-Z][A-Za-z0-9._-]+)$",
+    "replace": "$1 を追加"
+  },
+  {
+    "pattern": "^Work locally on (.+)$",
+    "replace": "ローカルの $1 で作業"
+  },
+  {
+    "pattern": "^Worktree from (.+)$",
+    "replace": "$1 からワークツリーを作成"
+  },
+  {
+    "pattern": "^(\\d+) cookies?$",
+    "replace": "$1 個の Cookie"
+  },
+  {
+    "pattern": "^(\\d+) results?$",
+    "replace": "$1 件の結果"
+  },
+  {
+    "pattern": "^(\\d+) tools?$",
+    "replace": "$1 個のツール"
+  },
+  {
+    "pattern": "^(\\d+)m ago$",
+    "replace": "$1 分前"
+  },
+  {
+    "pattern": "^(\\d+)h ago$",
+    "replace": "$1 時間前"
+  },
+  {
+    "pattern": "^(\\d+)d ago$",
+    "replace": "$1 日前"
+  },
+  {
+    "pattern": "^Worked for (.+)$",
+    "replace": "$1 処理しました"
+  },
+  {
+    "pattern": "^Turn (\\d+) of (\\d+)$",
+    "replace": "ターン $1 / $2"
+  },
+  {
+    "pattern": "^Fold lines (\\d+-\\d+)$",
+    "replace": "$1 行を折りたたむ"
+  },
+  {
+    "pattern": "^Delete cookies for (.+)$",
+    "replace": "$1 の Cookie を削除"
+  },
+  {
+    "pattern": "^Load older messages, showing (\\d+) of (\\d+)$",
+    "replace": "古いメッセージを読み込む（$1 / $2 件表示中）"
+  },
+  {
+    "pattern": "^([A-Za-z]+), voice (\\d+) of (\\d+)$",
+    "replace": "$1（声 $2 / $3）"
+  },
+  {
+    "pattern": "^Voice speed, (.+)$",
+    "replace": "再生速度：$1"
+  },
+  {
+    "pattern": "^Voice mode, (.+)$",
+    "replace": "音声モード：$1"
+  },
+  {
+    "pattern": "^Started voice chat · (.+)$",
+    "replace": "音声チャットを開始 · $1"
+  },
+  {
+    "pattern": "^Updated (\\d{1,2}:\\d{2})$",
+    "replace": "$1 に更新"
+  },
+  {
+    "pattern": "^Conversation: (.+)$",
+    "replace": "会話：$1"
+  },
+  {
+    "pattern": "^Thinking for (.+)$",
+    "replace": "$1 思考しました"
+  },
+  {
+    "pattern": "^\\+(\\d+) more lines$",
+    "replace": "他 $1 行"
+  },
+  {
+    "pattern": "^Preparing tool calls \\((\\d+)\\)$",
+    "replace": "ツール呼び出しを準備中 ($1)"
+  },
+  {
+    "pattern": "^Line (\\d+) → (\\d+)$",
+    "replace": "$1 → $2 行"
+  },
+  {
+    "pattern": "^Editing (.+)$",
+    "replace": "$1 を編集中"
+  },
+  {
+    "pattern": "^Reading (.+)$",
+    "replace": "$1 を読み込み中"
+  },
+  {
+    "pattern": "^(\\d+) pinned conversations?$",
+    "replace": "$1 件のピン留めされた会話"
+  },
+  {
+    "pattern": "^(\\d+)/(\\d+) steps$",
+    "replace": "$1/$2 ステップ"
+  },
+  {
+    "pattern": "^(\\d+)/(\\d+) steps\\. Show plan$",
+    "replace": "$1/$2 ステップ（計画を表示）"
+  },
+  {
+    "pattern": "^Model unavailable, retrying in (\\d+s) \\(attempt (\\d+)/(\\d+)\\)$",
+    "replace": "モデルを利用できません。$1 後に再試行します（$2/$3 回目）"
+  },
+  {
+    "pattern": "^Models within this group: (.+)$",
+    "replace": "このグループのモデル：$1"
+  },
+  {
+    "pattern": "^No more older messages, showing (\\d+) of (\\d+)$",
+    "replace": "これ以上古いメッセージはありません（$1 / $2 件表示中）"
+  },
+  {
+    "pattern": "^Project: (.+)$",
+    "replace": "プロジェクト：$1"
+  }
+]

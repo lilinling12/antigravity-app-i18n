@@ -1,7 +1,7 @@
 # Antigravity App i18n — AI Agent Setup & Contribution Guide
 
 > Repository: https://github.com/lilinling12/antigravity-app-i18n
-> Purpose: Non-invasive, upgrade-safe community localization (zh-CN / zh-TW) for Antigravity 2.0 Desktop (Electron) using zero-dependency Node.js and local loopback CDP (`127.0.0.1`).
+> Purpose: Non-invasive, upgrade-safe community localization (zh-CN / zh-TW / ja-JP / ko-KR) for Antigravity 2.0 Desktop (Electron) using zero-dependency Node.js and local loopback CDP (`127.0.0.1`).
 
 ## Hard Safety Rules for AI Agents
 
@@ -9,7 +9,7 @@
 2. NEVER bind CDP debugging ports to `0.0.0.0` or external interfaces; always keep `127.0.0.1`.
 3. NEVER commit `missing-keys.json` or `config.local.json` (both are git-ignored and may contain user paths, emails, or conversation titles).
 4. NEVER introduce external npm runtime dependencies; keep pure Node.js `>= 18`.
-5. Keep `locales/zh-CN/` and `locales/zh-TW/` exact-key sets 100% aligned.
+5. Keep all locale packs (`zh-CN`, `zh-TW`, `ja-JP`, `ko-KR`, and any new locales) 100% aligned on exact-key sets.
 
 ## Automated Setup Procedure (Windows / macOS / Linux)
 
