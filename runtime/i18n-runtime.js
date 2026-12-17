@@ -4,11 +4,20 @@
  * 特点：
  * - 幂等注入：支持热更新词典，不重复绑定监听器
  * - 保留原文：支持 Alt+Shift+L 一键切换译文 / 英文原文
+ * - 应用内切语言：支持 Alt+Shift+K 呼出 Shadow DOM 语言切换面板，并记住上次选择
  * - 防误翻隔离：自动跳过代码块、终端、编辑器、输入框与长文本
  */
 (function initAntigravityI18n() {
   const MAX_TEXT_LENGTH = 120;
+  const STORAGE_KEY = '__antigravity_i18n_locale__';
   const TRANSLATABLE_ATTRS = ['placeholder', 'title', 'aria-label'];
+  const LOCALE_LABELS = {
+    en: 'English (Original)',
+    'zh-CN': '简体中文 (zh-CN)',
+    'zh-TW': '繁體中文 (zh-TW)',
+    'ja-JP': '日本語 (ja-JP)',
+    'ko-KR': '한국어 (ko-KR)',
+  };
   const SKIP_TAGS = new Set([
     'SCRIPT',
     'STYLE',
@@ -33,6 +42,9 @@
 
   const state = window.__ANTIGRAVITY_I18N_STATE__ || {
     enabled: true,
+    activeLocale: 'zh-CN',
+    lastTranslatedLocale: 'zh-CN',
+    locales: {},
     collectMissing: false,
     exactMap: new Map(),
     regexRules: [],
@@ -43,8 +55,42 @@
     pendingNodes: new Set(),
     rafScheduled: false,
     hotkeyBound: false,
+    pickerHost: null,
+    toastTimer: null,
   };
   window.__ANTIGRAVITY_I18N_STATE__ = state;
+
+  function readSavedLocale() {
+    try {
+      return window.localStorage.getItem(STORAGE_KEY) || '';
+    } catch {
+      return '';
+    }
+  }
+
+  function saveLocale(locale) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, locale);
+    } catch {
+      // 忽略受限环境下的 localStorage 写入失败
+    }
+  }
+
+  function compileBundle(bundle) {
+    state.exactMap = new Map(Object.entries((bundle && bundle.exact) || {}));
+    state.regexRules = ((bundle && bundle.regex) || [])
+      .map((item) => {
+        try {
+          return {
+            pattern: new RegExp(item.pattern, item.flags || ''),
+            replace: item.replace,
+          };
+        } catch {
+          return null;
+        }
+      })
+      .filter(Boolean);
+  }
 
   function isIgnoredElement(el) {
     if (!el || el.nodeType !== Node.ELEMENT_NODE) return false;
@@ -58,9 +104,7 @@
   function looksLikeNonUiText(text) {
     if (!text) return true;
     if (text.length > MAX_TEXT_LENGTH) return true;
-    // 纯数字、标点、空白
     if (!/[A-Za-z]/.test(text)) return true;
-    // URL 或本地文件路径
     if (/^(https?:\/\/|file:\/\/|[A-Za-z]:\\|\/[\w.-]+\/)/.test(text)) return true;
     return false;
   }
@@ -140,6 +184,8 @@
       const translated = translateString(original);
       if (translated !== null && currentVal !== translated) {
         el.setAttribute(attr, translated);
+      } else if (translated === null && currentVal !== original) {
+        el.setAttribute(attr, original);
       }
     }
   }
@@ -212,7 +258,6 @@
           }
         } else if (mutation.type === 'characterData') {
           const target = mutation.target;
-          // 如果宿主框架更新了文本节点且不是我们刚写入的译文，同步更新原文缓存
           if (target.nodeType === Node.TEXT_NODE) {
             const orig = state.originalTextMap.get(target);
             const currentVal = target.nodeValue ?? '';
@@ -238,42 +283,245 @@
     });
   }
 
+  function showToast(message) {
+    if (!document.body) return;
+    let host = document.getElementById('__antigravity_i18n_toast__');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = '__antigravity_i18n_toast__';
+      host.setAttribute('data-i18n-ignore', 'true');
+      host.style.cssText =
+        'position:fixed;bottom:20px;right:20px;z-index:2147483647;pointer-events:none;';
+      host.attachShadow({ mode: 'open' });
+      document.body.appendChild(host);
+    }
+
+    host.shadowRoot.innerHTML = `
+      <style>
+        .toast {
+          font-family: system-ui, -apple-system, sans-serif;
+          font-size: 13px;
+          padding: 8px 14px;
+          border-radius: 8px;
+          background: rgba(24, 24, 27, 0.92);
+          color: #f4f4f5;
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+      </style>
+      <div class="toast">${message}</div>
+    `;
+    clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(() => {
+      if (host && host.parentNode) host.parentNode.removeChild(host);
+    }, 1800);
+  }
+
+  function closeLocalePicker() {
+    if (state.pickerHost && state.pickerHost.parentNode) {
+      state.pickerHost.parentNode.removeChild(state.pickerHost);
+    }
+    state.pickerHost = null;
+  }
+
+  function setLocale(localeCode, { persist = true, notify = true } = {}) {
+    if (localeCode === 'en') {
+      state.enabled = false;
+      state.activeLocale = 'en';
+      if (persist) saveLocale('en');
+      walkAndTranslate(document.body);
+      if (notify) showToast('Language: English (Original)');
+      return 'en';
+    }
+
+    const bundle = state.locales[localeCode];
+    if (!bundle) return state.activeLocale;
+
+    state.enabled = true;
+    state.activeLocale = localeCode;
+    state.lastTranslatedLocale = localeCode;
+    compileBundle(bundle);
+    if (persist) saveLocale(localeCode);
+    walkAndTranslate(document.body);
+    if (notify) {
+      showToast(`Language: ${LOCALE_LABELS[localeCode] || localeCode}`);
+    }
+    return localeCode;
+  }
+
+  function openLocalePicker() {
+    if (!document.body) return;
+    if (state.pickerHost) {
+      closeLocalePicker();
+      return;
+    }
+
+    const host = document.createElement('div');
+    host.id = '__antigravity_i18n_picker__';
+    host.setAttribute('data-i18n-ignore', 'true');
+    host.style.cssText = 'position:fixed;inset:0;z-index:2147483646;';
+    const shadow = host.attachShadow({ mode: 'open' });
+
+    const available = ['en', ...Object.keys(state.locales).sort()];
+    const itemsHtml = available
+      .map((code) => {
+        const active =
+          (code === 'en' && !state.enabled) ||
+          (state.enabled && state.activeLocale === code);
+        const label = LOCALE_LABELS[code] || code;
+        return `<button class="item${active ? ' active' : ''}" data-locale="${code}">
+          <span>${label}</span>
+          <span class="badge">${active ? '✓' : ''}</span>
+        </button>`;
+      })
+      .join('');
+
+    shadow.innerHTML = `
+      <style>
+        .backdrop {
+          position: fixed;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.45);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .card {
+          width: 320px;
+          background: #18181b;
+          color: #f4f4f5;
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          border-radius: 12px;
+          padding: 14px;
+          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        .title {
+          font-size: 14px;
+          font-weight: 600;
+          margin: 0 0 10px 2px;
+          color: #fafafa;
+        }
+        .list {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+        .item {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+          padding: 9px 12px;
+          border-radius: 8px;
+          border: 1px solid transparent;
+          background: rgba(255, 255, 255, 0.04);
+          color: #e4e4e7;
+          font-size: 13px;
+          cursor: pointer;
+          text-align: left;
+        }
+        .item:hover {
+          background: rgba(255, 255, 255, 0.1);
+        }
+        .item.active {
+          border-color: #60a5fa;
+          background: rgba(96, 165, 250, 0.16);
+          color: #ffffff;
+        }
+        .hint {
+          margin-top: 10px;
+          font-size: 11px;
+          color: #a1a1aa;
+          text-align: right;
+        }
+      </style>
+      <div class="backdrop">
+        <div class="card" role="dialog" aria-label="Language Switcher">
+          <div class="title">Antigravity App i18n · Language</div>
+          <div class="list">${itemsHtml}</div>
+          <div class="hint">Alt+Shift+K 切换语言 · Alt+Shift+L 切换原文 · Esc 关闭</div>
+        </div>
+      </div>
+    `;
+
+    shadow.querySelector('.backdrop').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeLocalePicker();
+    });
+    shadow.querySelectorAll('.item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const code = btn.getAttribute('data-locale');
+        setLocale(code, { persist: true, notify: true });
+        closeLocalePicker();
+      });
+    });
+
+    document.body.appendChild(host);
+    state.pickerHost = host;
+  }
+
   function ensureHotkey() {
     if (state.hotkeyBound) return;
     state.hotkeyBound = true;
     window.addEventListener('keydown', (event) => {
+      if (event.code === 'Escape' && state.pickerHost) {
+        event.preventDefault();
+        closeLocalePicker();
+        return;
+      }
+      if (event.altKey && event.shiftKey && event.code === 'KeyK') {
+        event.preventDefault();
+        openLocalePicker();
+        return;
+      }
       if (event.altKey && event.shiftKey && event.code === 'KeyL') {
         event.preventDefault();
-        state.enabled = !state.enabled;
-        walkAndTranslate(document.body);
-        console.info(
-          `[antigravity-app-i18n] 已切换为: ${state.enabled ? '中文译文' : '英文原文'}`
-        );
+        if (state.enabled) {
+          setLocale('en', { persist: true, notify: true });
+        } else {
+          const target = state.locales[state.lastTranslatedLocale]
+            ? state.lastTranslatedLocale
+            : Object.keys(state.locales)[0] || 'zh-CN';
+          setLocale(target, { persist: true, notify: true });
+        }
       }
     });
   }
 
   window.__ANTIGRAVITY_I18N__ = {
     applyConfig(config) {
-      state.exactMap = new Map(Object.entries(config.exact || {}));
-      state.regexRules = (config.regex || [])
-        .map((item) => {
-          try {
-            return {
-              pattern: new RegExp(item.pattern, item.flags || ''),
-              replace: item.replace,
-            };
-          } catch {
-            return null;
-          }
-        })
-        .filter(Boolean);
+      if (config.locales && typeof config.locales === 'object') {
+        state.locales = config.locales;
+      } else if (config.exact || config.regex) {
+        const fallbackCode = config.defaultLocale || 'zh-CN';
+        state.locales = {
+          [fallbackCode]: {
+            exact: config.exact || {},
+            regex: config.regex || [],
+          },
+        };
+      }
+
       state.collectMissing = Boolean(config.collectMissing);
+
+      const saved = readSavedLocale();
+      const preferred = config.forceLocale
+        ? config.defaultLocale
+        : saved || config.defaultLocale || Object.keys(state.locales)[0] || 'zh-CN';
 
       const start = () => {
         ensureObserver();
         ensureHotkey();
-        walkAndTranslate(document.body);
+        if (preferred === 'en') {
+          setLocale('en', { persist: false, notify: false });
+        } else if (state.locales[preferred]) {
+          setLocale(preferred, { persist: false, notify: false });
+        } else {
+          const fallback = config.defaultLocale || Object.keys(state.locales)[0];
+          if (fallback && state.locales[fallback]) {
+            setLocale(fallback, { persist: false, notify: false });
+          }
+        }
       };
 
       if (document.readyState === 'loading') {
@@ -281,10 +529,21 @@
       } else {
         start();
       }
+
       return {
+        activeLocale: state.activeLocale,
+        availableLocales: Object.keys(state.locales),
         exactCount: state.exactMap.size,
         regexCount: state.regexRules.length,
       };
+    },
+
+    setLocale(code) {
+      return setLocale(code, { persist: true, notify: true });
+    },
+
+    openPicker() {
+      openLocalePicker();
     },
 
     dumpMissing() {
@@ -292,8 +551,15 @@
     },
 
     toggle(force) {
-      state.enabled = typeof force === 'boolean' ? force : !state.enabled;
-      walkAndTranslate(document.body);
+      const nextEnabled = typeof force === 'boolean' ? force : !state.enabled;
+      if (nextEnabled) {
+        const target = state.locales[state.lastTranslatedLocale]
+          ? state.lastTranslatedLocale
+          : Object.keys(state.locales)[0];
+        if (target) setLocale(target, { persist: true, notify: false });
+      } else {
+        setLocale('en', { persist: true, notify: false });
+      }
       return state.enabled;
     },
   };

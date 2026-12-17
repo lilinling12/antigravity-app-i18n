@@ -8,7 +8,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org/)
 [![CI](https://github.com/lilinling12/antigravity-app-i18n/actions/workflows/ci.yml/badge.svg)](https://github.com/lilinling12/antigravity-app-i18n/actions/workflows/ci.yml)
 
-**English** | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md)
+**English** | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja-JP.md) | [한국어](./README.ko-KR.md)
 
 </div>
 
@@ -28,6 +28,7 @@ Antigravity 2.0 Desktop is an Electron application whose auto-updater replaces t
 - **Upgrade-Safe & Zero File Modification**: Never touches `app.asar` or signed binaries. Survives every Antigravity update.
 - **Zero External Dependencies**: Pure Node.js (`>= 18`), runs immediately without `npm install`.
 - **Safe Content Isolation**: Automatically skips `<pre>`, `<code>`, `<textarea>`, `[contenteditable]`, terminals (`.xterm`), editors, URLs, and long paragraphs to avoid corrupting code or AI responses.
+- **In-App Language Switcher**: Press `Alt + Shift + K` (Windows/Linux) or `Option + Shift + K` (macOS) to switch live between `English`, `简体中文`, `繁體中文`, `日本語`, and `한국어` without restarting (persisted automatically).
 - **Instant Toggle**: Press `Alt + Shift + L` (Windows/Linux) or `Option + Shift + L` (macOS) anytime to switch between translated UI and original English.
 - **Hot Reload**: Edit files under `locales/` and see updates reflected live without restarting the app.
 - **Contributor-Friendly**: Modular JSON dictionaries, automated validation, missing-key collector, and CI checks.

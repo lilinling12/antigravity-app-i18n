@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
+### Added
+- **In-app live language switcher** (`Alt+Shift+K` / `Option+Shift+K`): Shadow DOM modal for instant switching across `English`, `zh-CN`, `zh-TW`, `ja-JP`, and `ko-KR` without restarting, persisted in `localStorage`.
+- **Full Japanese (`ja-JP`) and Korean (`ko-KR`) language packs** (786 exact entries + 70 regex rules each, 100% key-aligned with `zh-CN` and `zh-TW`).
+- **Full Japanese and Korean documentation** (`README.ja-JP.md`, `README.ko-KR.md`) with unified 5-language switcher across all READMEs.
+- **No-Git ZIP one-line installation** for Windows PowerShell and macOS/Linux.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added

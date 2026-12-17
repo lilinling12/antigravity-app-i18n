@@ -31,6 +31,7 @@ When a user asks an AI agent (Antigravity, Codex, Claude Code, Gemini CLI, Curso
 5. Tell the user:
    - Fully quit any running Antigravity 2.0 instance (including system tray / menu bar) and wait 2 seconds.
    - Double-click the new `Antigravity (中文)` icon to launch with localization enabled.
+   - Press `Alt + Shift + K` (Windows/Linux) or `Option + Shift + K` (macOS) to open the in-app language switcher and change languages live without restarting (persisted automatically).
    - Press `Alt + Shift + L` (Windows/Linux) or `Option + Shift + L` (macOS) anytime to toggle original English.
 
 ## Adding Missing Translations After App Updates

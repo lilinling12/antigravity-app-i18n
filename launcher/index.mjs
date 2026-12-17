@@ -76,6 +76,30 @@ function loadLocaleBundle(locale) {
   return { exact, regex };
 }
 
+function loadAllLocales(preferredLocale) {
+  const localesRoot = path.join(ROOT_DIR, 'locales');
+  if (!fs.existsSync(localesRoot)) {
+    throw new Error(`找不到语言包根目录: ${localesRoot}`);
+  }
+
+  const dirs = fs
+    .readdirSync(localesRoot, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .sort();
+
+  const locales = {};
+  for (const code of dirs) {
+    locales[code] = loadLocaleBundle(code);
+  }
+
+  if (preferredLocale && !locales[preferredLocale]) {
+    throw new Error(`找不到指定的语言包: ${preferredLocale}`);
+  }
+
+  return locales;
+}
+
 function fetchJson(url) {
   return new Promise((resolve, reject) => {
     const req = http.get(url, { timeout: 2000 }, (res) => {
@@ -292,12 +316,8 @@ function formatTargetLabel(target) {
   return raw.length > 80 ? `${raw.slice(0, 77)}...` : raw;
 }
 
-async function applyRuntime(client, runtimeSource, bundle, devCollect) {
-  const payload = JSON.stringify({
-    exact: bundle.exact,
-    regex: bundle.regex,
-    collectMissing: devCollect,
-  });
+async function applyRuntime(client, runtimeSource, runtimeConfig) {
+  const payload = JSON.stringify(runtimeConfig);
   const evalScript = `${runtimeSource}\nwindow.__ANTIGRAVITY_I18N__.applyConfig(${payload});`;
   await client.send('Runtime.evaluate', {
     expression: evalScript,
@@ -305,10 +325,10 @@ async function applyRuntime(client, runtimeSource, bundle, devCollect) {
   });
 }
 
-async function injectToTarget(target, runtimeSource, bundle, devCollect) {
+async function injectToTarget(target, runtimeSource, runtimeConfig) {
   const client = new MinimalCdpClient(target.webSocketDebuggerUrl);
   await client.connect();
-  await applyRuntime(client, runtimeSource, bundle, devCollect);
+  await applyRuntime(client, runtimeSource, runtimeConfig);
   return client;
 }
 
@@ -353,7 +373,11 @@ async function main() {
     return;
   }
 
-  let bundle = loadLocaleBundle(options.locale);
+  let runtimeConfig = {
+    defaultLocale: options.locale,
+    locales: loadAllLocales(options.locale),
+    collectMissing: options.devCollect,
+  };
   const clients = new Map();
 
   async function syncTargets() {
@@ -368,8 +392,7 @@ async function main() {
             const client = await injectToTarget(
               page,
               runtimeSource,
-              bundle,
-              options.devCollect
+              runtimeConfig
             );
             clients.set(page.id, client);
             console.log(`[i18n] 已注入页面: ${formatTargetLabel(page)}`);
@@ -386,7 +409,7 @@ async function main() {
             returnByValue: true,
           });
           if (!check?.result?.value) {
-            await applyRuntime(existing, runtimeSource, bundle, options.devCollect);
+            await applyRuntime(existing, runtimeSource, runtimeConfig);
             console.log(`[i18n] 检测到页面重载，已自动重新注入: ${formatTargetLabel(page)}`);
           }
         } catch {
@@ -400,26 +423,26 @@ async function main() {
   }
 
   await syncTargets();
+  const localeList = Object.keys(runtimeConfig.locales);
   console.log(
-    `[i18n] 语言包 ${options.locale} 已生效（精确词条 ${Object.keys(bundle.exact).length} 条，正则 ${bundle.regex.length} 条）。按 Alt+Shift+L 可切换原文。`
+    `[i18n] 已预载 ${localeList.length} 套语言包 (${localeList.join(', ')})，默认 ${options.locale}。按 Alt+Shift+K 切换语言，按 Alt+Shift+L 切换原文。`
   );
 
   // 周期检测新打开的窗口 / 页面
   const pollTimer = setInterval(syncTargets, 3000);
 
-  // 监听词典目录变化实现热重载
-  const localeDir = path.join(ROOT_DIR, 'locales', options.locale);
+  // 监听所有语言包目录变化实现热重载
   let reloadTimer = null;
-  const watcher = fs.watch(localeDir, () => {
+  const triggerHotReload = () => {
     clearTimeout(reloadTimer);
     reloadTimer = setTimeout(async () => {
       try {
-        bundle = loadLocaleBundle(options.locale);
-        const payload = JSON.stringify({
-          exact: bundle.exact,
-          regex: bundle.regex,
+        runtimeConfig = {
+          defaultLocale: options.locale,
+          locales: loadAllLocales(options.locale),
           collectMissing: options.devCollect,
-        });
+        };
+        const payload = JSON.stringify(runtimeConfig);
         for (const client of clients.values()) {
           if (!client.closed) {
             await client.send('Runtime.evaluate', {
@@ -427,12 +450,16 @@ async function main() {
             });
           }
         }
-        console.log('[i18n] 检测到词典更新，已完成热重载。');
+        console.log('[i18n] 检测到词典更新，已完成全语言热重载。');
       } catch (err) {
         console.warn(`[i18n] 热重载失败: ${err.message}`);
       }
     }, 250);
-  });
+  };
+
+  const watchers = localeList.map((code) =>
+    fs.watch(path.join(ROOT_DIR, 'locales', code), triggerHotReload)
+  );
 
   // 开发者模式：定期导出未命中词条
   let collectTimer = null;
@@ -473,7 +500,7 @@ async function main() {
   child.on('exit', () => {
     clearInterval(pollTimer);
     if (collectTimer) clearInterval(collectTimer);
-    watcher.close();
+    for (const w of watchers) w.close();
     for (const client of clients.values()) client.close();
     console.log('[launcher] Antigravity 已退出，语言包进程结束。');
   });

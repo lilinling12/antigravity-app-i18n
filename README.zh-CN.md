@@ -8,7 +8,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org/)
 [![CI](https://github.com/lilinling12/antigravity-app-i18n/actions/workflows/ci.yml/badge.svg)](https://github.com/lilinling12/antigravity-app-i18n/actions/workflows/ci.yml)
 
-[English](./README.md) | **简体中文** | [繁體中文](./README.zh-TW.md)
+[English](./README.md) | **简体中文** | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja-JP.md) | [한국어](./README.ko-KR.md)
 
 </div>
 
@@ -28,6 +28,7 @@ Antigravity 2.0 桌面端是 Electron 应用，每次自动更新都会覆盖安
 - **升级不会掉、零文件改动**：不修改 `app.asar` 与任何签名文件，应用升级后依然生效。
 - **零第三方依赖**：基于原生 Node.js（`>= 18`），无需 `npm install` 即可直接运行。
 - **严防误翻**：自动跳过 `<pre>`、`<code>`、`<textarea>`、`[contenteditable]`、终端（`.xterm`）、代码编辑器、URL 与长段落，避免污染代码与 AI 对话内容。
+- **应用内实时切换语言**：随时按 `Alt + Shift + K`（macOS 为 `Option + Shift + K`）呼出语言切换面板，无需重启即可在 `English / 简体中文 / 繁體中文 / 日本語 / 한국어` 间瞬切并自动记住选择。
 - **一键切换原文**：运行期间随时按 `Alt + Shift + L`（Windows/Linux）或 `Option + Shift + L`（macOS）在“译文 / 英文原文”之间实时切换。
 - **词典热重载**：修改 `locales/` 下任意 JSON 文件，无需重启软件即可实时生效。
 - **便于社区协作**：按功能模块拆分词典，配套自动化校验、未命中词条采集与 CI 检查。

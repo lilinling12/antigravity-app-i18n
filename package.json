@@ -1,6 +1,6 @@
 {
   "name": "antigravity-app-i18n",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Non-invasive, upgrade-safe community localization & language pack for Antigravity 2.0 Desktop",
   "type": "module",
   "private": false,
@@ -15,6 +15,9 @@
     "README.md",
     "README.zh-CN.md",
     "README.zh-TW.md",
+    "README.ja-JP.md",
+    "README.ko-KR.md",
+    "llms.txt",
     "LICENSE"
   ],
   "engines": {
