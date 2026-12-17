@@ -87,5 +87,8 @@
   "Load older messages": "載入較早訊息",
   "Scroll to Bottom": "捲動至底部",
   "Scroll to Top": "捲動至頂部",
-  "Scroll turns up": "向上捲動輪次"
+  "Scroll turns up": "向上捲動輪次",
+  "This undo action will not make any code changes.": "此復原操作不會修改任何程式碼。",
+  "Toggle file diff": "切換檔案差異",
+  "View Split Diff": "檢視並排差異"
 }

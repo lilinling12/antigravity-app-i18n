@@ -113,5 +113,13 @@
   "Download files": "下載檔案",
   "Open File": "開啟檔案",
   "Search for content to open": "搜尋要開啟的內容",
-  "Search or enter a URL": "搜尋或輸入網址"
+  "Search or enter a URL": "搜尋或輸入網址",
+  "Running": "執行中",
+  "Set": "設定",
+  "Value": "值",
+  "Save Secret": "儲存密鑰",
+  "Save Variable": "儲存變數",
+  "Secret value": "密鑰值",
+  "Use regular expression": "使用正規表示式",
+  "Use Regular Expression (.*)": "使用正規表示式 (.*)"
 }

@@ -87,5 +87,8 @@
   "Load older messages": "加载更早消息",
   "Scroll to Bottom": "滚动到底部",
   "Scroll to Top": "滚动到顶部",
-  "Scroll turns up": "向上滚动轮次"
+  "Scroll turns up": "向上滚动轮次",
+  "This undo action will not make any code changes.": "此回退操作不会修改任何代码。",
+  "Toggle file diff": "切换文件差异",
+  "View Split Diff": "查看分栏差异"
 }

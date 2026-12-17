@@ -113,5 +113,13 @@
   "Download files": "下载文件",
   "Open File": "打开文件",
   "Search for content to open": "搜索要打开的内容",
-  "Search or enter a URL": "搜索或输入网址"
+  "Search or enter a URL": "搜索或输入网址",
+  "Running": "运行中",
+  "Set": "设置",
+  "Value": "值",
+  "Save Secret": "保存密钥",
+  "Save Variable": "保存变量",
+  "Secret value": "密钥值",
+  "Use regular expression": "使用正则表达式",
+  "Use Regular Expression (.*)": "使用正则表达式 (.*)"
 }
