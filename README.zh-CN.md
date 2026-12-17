@@ -79,6 +79,22 @@ npm start
 node launcher/index.mjs --locale zh-TW
 ```
 
+### 3. 创建桌面快捷方式（日常双击启动，无需终端）
+
+一键创建原生启动图标，以后像原版软件一样直接双击打开：
+
+```bash
+# 默认创建简体中文图标
+npm run install:shortcut
+
+# 或创建繁体中文图标
+npm run install:shortcut -- --locale zh-TW
+```
+
+- **Windows**：在桌面生成 `Antigravity (中文).lnk`（复用原版图标，静默启动无黑框）。
+- **macOS**：在 `~/Applications/` 生成 `Antigravity (中文).app`（可拖入 Dock 或通过 Spotlight 启动）。
+- **Linux**：在 `~/.local/share/applications/` 生成标准 `.desktop` 启动器条目。
+
 ### 命令行参数
 
 | 参数 | 环境变量 / 默认值 | 说明 |

@@ -79,6 +79,22 @@ npm start
 node launcher/index.mjs --locale zh-TW
 ```
 
+### 3. Create a Desktop Shortcut (No Terminal Needed)
+
+Create a native launcher shortcut so you can double-click an icon just like the original app:
+
+```bash
+# Default: zh-CN
+npm run install:shortcut
+
+# Or for Traditional Chinese
+npm run install:shortcut -- --locale zh-TW
+```
+
+- **Windows**: Creates `Antigravity (中文).lnk` on your Desktop (runs silently with no console window, reusing the original app icon).
+- **macOS**: Creates `~/Applications/Antigravity (中文).app` (can be pinned to the Dock or launched via Spotlight).
+- **Linux**: Creates `~/.local/share/applications/antigravity-i18n-zh-cn.desktop`.
+
 ### CLI Options
 
 | Flag | Environment / Default | Description |

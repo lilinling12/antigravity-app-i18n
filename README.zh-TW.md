@@ -41,6 +41,16 @@ npm run poc
 node launcher/index.mjs --locale zh-TW
 ```
 
+### 3. 建立桌面捷徑（日常點擊圖示啟動，無需終端機）
+
+```bash
+npm run install:shortcut -- --locale zh-TW
+```
+
+- **Windows**：在桌面建立 `Antigravity (繁體中文).lnk`（沿用原版圖示，背景靜默啟動無黑框）。
+- **macOS**：在 `~/Applications/` 建立 `Antigravity (繁體中文).app`（可直接拖入 Dock 或透過 Spotlight 啟動）。
+- **Linux**：在 `~/.local/share/applications/` 建立 `.desktop` 啟動器。
+
 若需手動指定 Antigravity 2.0 執行檔路徑，請加上 `--app "<路徑>"`（macOS 可直接傳入 `/Applications/Antigravity.app`）或設定環境變數 `ANTIGRAVITY_APP_PATH`。
 
 ## 安全與隱私

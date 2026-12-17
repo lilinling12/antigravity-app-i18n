@@ -22,6 +22,7 @@
   },
   "scripts": {
     "start": "node launcher/index.mjs",
+    "install:shortcut": "node scripts/install-shortcut.mjs",
     "dev:collect": "node launcher/index.mjs --dev-collect",
     "poc": "node launcher/index.mjs --poc",
     "validate": "node scripts/validate-locales.mjs",
