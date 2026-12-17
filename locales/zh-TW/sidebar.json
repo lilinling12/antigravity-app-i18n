@@ -81,5 +81,17 @@
   "Loading Hosts…": "正在載入主機…",
   "Windows Subsystem for Linux": "適用於 Linux 的 Windows 子系統 (WSL)",
   "Create a project on a machine you reach over SSH. It opens in that host's own window.": "在透過 SSH 連線的遠端主機上建立專案，並將於該主機的獨立視窗中開啟。",
-  "Run the app against a Linux environment. Connecting relaunches the app into the selected WSL distro.": "在 Linux 環境中執行應用程式，連線後將於所選 WSL 發行版中重新啟動。"
+  "Run the app against a Linux environment. Connecting relaunches the app into the selected WSL distro.": "在 Linux 環境中執行應用程式，連線後將於所選 WSL 發行版中重新啟動。",
+  "Project Name": "專案名稱",
+  "Outside of Project": "專案之外",
+  "Open Antigravity IDE": "開啟 Antigravity IDE",
+  "Customize Sections": "自訂區塊",
+  "Toggle sidebar": "切換側邊欄",
+  "File Viewer": "檔案檢視器",
+  "File Viewer header": "檔案檢視器標題列",
+  "File path breadcrumbs": "檔案路徑導覽",
+  "Modified Files": "已修改檔案",
+  "View Diff": "檢視差異",
+  "Skills Used": "已使用技能",
+  "Mcp Tools": "MCP 工具"
 }

@@ -158,5 +158,73 @@
   {
     "pattern": "^Worktree from (.+)$",
     "replace": "基於 $1 建立工作樹"
+  },
+  {
+    "pattern": "^(\\d+) cookies?$",
+    "replace": "$1 個 Cookie"
+  },
+  {
+    "pattern": "^(\\d+) results?$",
+    "replace": "$1 筆結果"
+  },
+  {
+    "pattern": "^(\\d+) tools?$",
+    "replace": "$1 個工具"
+  },
+  {
+    "pattern": "^(\\d+)m ago$",
+    "replace": "$1 分鐘前"
+  },
+  {
+    "pattern": "^(\\d+)h ago$",
+    "replace": "$1 小時前"
+  },
+  {
+    "pattern": "^(\\d+)d ago$",
+    "replace": "$1 天前"
+  },
+  {
+    "pattern": "^Worked for (.+)$",
+    "replace": "已執行 $1"
+  },
+  {
+    "pattern": "^Turn (\\d+) of (\\d+)$",
+    "replace": "第 $1 / $2 輪"
+  },
+  {
+    "pattern": "^Fold lines (\\d+-\\d+)$",
+    "replace": "摺疊第 $1 行"
+  },
+  {
+    "pattern": "^Delete cookies for (.+)$",
+    "replace": "刪除 $1 的 Cookie"
+  },
+  {
+    "pattern": "^Load older messages, showing (\\d+) of (\\d+)$",
+    "replace": "載入較早訊息（已顯示 $1 / $2）"
+  },
+  {
+    "pattern": "^([A-Za-z]+), voice (\\d+) of (\\d+)$",
+    "replace": "$1（第 $2 / $3 個音色）"
+  },
+  {
+    "pattern": "^Voice speed, (.+)$",
+    "replace": "語音倍速，$1"
+  },
+  {
+    "pattern": "^Voice mode, (.+)$",
+    "replace": "語音模式，$1"
+  },
+  {
+    "pattern": "^Started voice chat · (.+)$",
+    "replace": "已開啟語音對話 · $1"
+  },
+  {
+    "pattern": "^Updated (\\d{1,2}:\\d{2})$",
+    "replace": "更新於 $1"
+  },
+  {
+    "pattern": "^Conversation: (.+)$",
+    "replace": "對話：$1"
   }
 ]
