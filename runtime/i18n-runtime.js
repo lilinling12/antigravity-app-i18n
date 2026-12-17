@@ -18,6 +18,43 @@
     'ja-JP': '日本語 (ja-JP)',
     'ko-KR': '한국어 (ko-KR)',
   };
+  const PICKER_UI = {
+    en: {
+      title: 'Language Switcher',
+      hint: '{mod}+Shift+K Switch · {mod}+Shift+L Original · Esc Close',
+      switched: 'Language: {label}',
+    },
+    'zh-CN': {
+      title: '语言切换',
+      hint: '{mod}+Shift+K 切换语言 · {mod}+Shift+L 切换原文 · Esc 关闭',
+      switched: '已切换语言：{label}',
+    },
+    'zh-TW': {
+      title: '語言切換',
+      hint: '{mod}+Shift+K 切換語言 · {mod}+Shift+L 切換原文 · Esc 關閉',
+      switched: '已切換語言：{label}',
+    },
+    'ja-JP': {
+      title: '言語の切り替え',
+      hint: '{mod}+Shift+K 言語切替 · {mod}+Shift+L 原文切替 · Esc 閉じる',
+      switched: '言語を変更しました：{label}',
+    },
+    'ko-KR': {
+      title: '언어 전환',
+      hint: '{mod}+Shift+K 언어 전환 · {mod}+Shift+L 원문 전환 · Esc 닫기',
+      switched: '언어 변경됨: {label}',
+    },
+  };
+
+  function getPickerStrings(localeCode) {
+    const mod = /Mac|iPhone|iPad/i.test(navigator.platform || '') ? 'Option' : 'Alt';
+    const raw = PICKER_UI[localeCode] || PICKER_UI.en;
+    return {
+      title: raw.title,
+      hint: raw.hint.replaceAll('{mod}', mod),
+      switched: (label) => raw.switched.replace('{label}', label),
+    };
+  }
   const SKIP_TAGS = new Set([
     'SCRIPT',
     'STYLE',
@@ -330,7 +367,10 @@
       state.activeLocale = 'en';
       if (persist) saveLocale('en');
       walkAndTranslate(document.body);
-      if (notify) showToast('Language: English (Original)');
+      if (notify) {
+        const ui = getPickerStrings('en');
+        showToast(ui.switched(LOCALE_LABELS.en));
+      }
       return 'en';
     }
 
@@ -344,7 +384,8 @@
     if (persist) saveLocale(localeCode);
     walkAndTranslate(document.body);
     if (notify) {
-      showToast(`Language: ${LOCALE_LABELS[localeCode] || localeCode}`);
+      const ui = getPickerStrings(localeCode);
+      showToast(ui.switched(LOCALE_LABELS[localeCode] || localeCode));
     }
     return localeCode;
   }
@@ -362,6 +403,8 @@
     host.style.cssText = 'position:fixed;inset:0;z-index:2147483646;';
     const shadow = host.attachShadow({ mode: 'open' });
 
+    const currentUiLocale = state.enabled ? state.activeLocale : 'en';
+    const ui = getPickerStrings(currentUiLocale);
     const available = ['en', ...Object.keys(state.locales).sort()];
     const itemsHtml = available
       .map((code) => {
@@ -437,10 +480,10 @@
         }
       </style>
       <div class="backdrop">
-        <div class="card" role="dialog" aria-label="Language Switcher">
-          <div class="title">Antigravity App i18n · Language</div>
+        <div class="card" role="dialog" aria-label="${ui.title}">
+          <div class="title">Antigravity App i18n · ${ui.title}</div>
           <div class="list">${itemsHtml}</div>
-          <div class="hint">Alt+Shift+K 切换语言 · Alt+Shift+L 切换原文 · Esc 关闭</div>
+          <div class="hint">${ui.hint}</div>
         </div>
       </div>
     `;
