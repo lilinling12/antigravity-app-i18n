@@ -103,6 +103,7 @@
   };
 
   let pickerHost = null;
+  let activeKeydownHandler = null;
   let toastTimer = null;
 
   function getCore() {
@@ -162,6 +163,10 @@
   }
 
   function closePicker() {
+    if (activeKeydownHandler) {
+      window.removeEventListener('keydown', activeKeydownHandler, true);
+      activeKeydownHandler = null;
+    }
     if (pickerHost && pickerHost.parentNode) {
       pickerHost.parentNode.removeChild(pickerHost);
     }
@@ -475,6 +480,18 @@
       onSelect(code);
     }
 
+    function updateFocus({ scroll = true } = {}) {
+      const items = listEl.querySelectorAll('.item');
+      items.forEach((el, i) => {
+        el.classList.toggle('focused', i === focusedIndex);
+      });
+      if (scroll && items[focusedIndex] && items[focusedIndex].scrollIntoView) {
+        items[focusedIndex].scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    let ignoreHoverUntil = 0;
+
     function renderList() {
       countEl.textContent = String(filteredCodes.length);
       if (filteredCodes.length === 0) {
@@ -504,22 +521,18 @@
         .join('');
 
       listEl.querySelectorAll('.item').forEach((btn) => {
-        btn.addEventListener('mouseenter', () => {
+        btn.addEventListener('mousemove', () => {
+          if (Date.now() < ignoreHoverUntil) return;
           const idx = Number(btn.getAttribute('data-idx'));
           if (idx !== focusedIndex) {
             focusedIndex = idx;
-            listEl.querySelectorAll('.item').forEach((el, i) => {
-              el.classList.toggle('focused', i === focusedIndex);
-            });
+            updateFocus({ scroll: false });
           }
         });
         btn.addEventListener('click', () => choose(btn.getAttribute('data-locale')));
       });
 
-      const focusedEl = listEl.querySelector('.item.focused');
-      if (focusedEl && focusedEl.scrollIntoView) {
-        focusedEl.scrollIntoView({ block: 'nearest' });
-      }
+      updateFocus({ scroll: true });
     }
 
     inputEl.addEventListener('input', () => {
@@ -528,27 +541,39 @@
       renderList();
     });
 
-    inputEl.addEventListener('keydown', (e) => {
+    activeKeydownHandler = (e) => {
       if (e.key === 'ArrowDown') {
         e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
         if (filteredCodes.length > 0) {
+          ignoreHoverUntil = Date.now() + 250;
           focusedIndex = (focusedIndex + 1) % filteredCodes.length;
-          renderList();
+          updateFocus({ scroll: true });
         }
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
         if (filteredCodes.length > 0) {
+          ignoreHoverUntil = Date.now() + 250;
           focusedIndex = (focusedIndex - 1 + filteredCodes.length) % filteredCodes.length;
-          renderList();
+          updateFocus({ scroll: true });
         }
       } else if (e.key === 'Enter') {
+        if (e.isComposing) return;
         e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
         if (filteredCodes[focusedIndex]) choose(filteredCodes[focusedIndex]);
       } else if (e.key === 'Escape') {
         e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
         closePicker();
       }
-    });
+    };
+    window.addEventListener('keydown', activeKeydownHandler, true);
 
     shadow.querySelector('.backdrop').addEventListener('click', (e) => {
       if (e.target === e.currentTarget) closePicker();
@@ -557,7 +582,12 @@
     renderList();
     document.body.appendChild(host);
     pickerHost = host;
-    requestAnimationFrame(() => inputEl.focus());
+    requestAnimationFrame(() => inputEl.focus({ preventScroll: true }));
+    setTimeout(() => {
+      if (pickerHost === host && shadow.activeElement !== inputEl) {
+        inputEl.focus({ preventScroll: true });
+      }
+    }, 30);
   }
 
   window.__ANTIGRAVITY_I18N_UI__ = {
